@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import EntryCard from '../../../components/EntryCard.astro';
+import TagChips from '../../../components/TagChips.astro';
+import { localeStaticPaths } from '../../../lib/paths';
+import { getFeed } from '../../../lib/feed';
+import { useTranslations, type Locale } from '../../../i18n/ui';
+
+export const getStaticPaths = localeStaticPaths;
+
+const { locale } = Astro.props as { locale: Locale };
+const t = useTranslations(locale);
+const feed = await getFeed(locale);
+const tags = [...new Set(feed.flatMap((i) => i.tags))].sort();
+---
+
+<BaseLayout locale={locale} path="/posts" noIndex title={`${t('nav.posts')} · cawcaw253`}>
+  <section class="mb-8">
+    <h1 class="text-3xl font-bold tracking-tight">{t('nav.posts')}</h1>
+    {tags.length > 0 && <TagChips tags={tags} locale={locale} class="mt-4" />}
+  </section>
+
+  {
+    feed.length === 0 ? (
+      <p class="opacity-60">{t('feed.empty')}</p>
+    ) : (
+      <div class="grid gap-4 sm:grid-cols-2">
+        {feed.map((item) => (
+          <EntryCard item={item} locale={locale} />
+        ))}
+      </div>
+    )
+  }
+</BaseLayout>

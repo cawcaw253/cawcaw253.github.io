@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EntryCard from '../../components/EntryCard.astro';
+import { localeStaticPaths } from '../../lib/paths';
+import { getFeed } from '../../lib/feed';
+import { localePath, useTranslations, type Locale } from '../../i18n/ui';
+
+export const getStaticPaths = localeStaticPaths;
+
+const { locale } = Astro.props as { locale: Locale };
+const t = useTranslations(locale);
+// 홈은 글 + 외부 링크 + 다이어그램을 모두 섞은 최신 타임라인.
+const feed = (await getFeed(locale, { includeDiagrams: true })).slice(0, 10);
+---
+
+<BaseLayout locale={locale} path="/" noIndex title="cawcaw253" description={t('site.tagline')}>
+  <section class="mb-10">
+    <h1 class="text-3xl font-bold tracking-tight">cawcaw253</h1>
+    <p class="mt-2 opacity-70">{t('site.tagline')}</p>
+  </section>
+
+  {
+    feed.length === 0 ? (
+      <p class="opacity-60">{t('feed.empty')}</p>
+    ) : (
+      <div class="grid gap-4 sm:grid-cols-2">
+        {feed.map((item) => (
+          <EntryCard item={item} locale={locale} />
+        ))}
+      </div>
+    )
+  }
+
+  <div class="mt-8">
+    <a href={localePath(locale, '/posts')} class="btn btn-outline btn-sm">
+      {t('nav.posts')} &#8594;
+    </a>
+  </div>
+</BaseLayout>

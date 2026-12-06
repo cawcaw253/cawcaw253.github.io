@@ -1,0 +1,70 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import { LOCALES, LOCALE_TAGS, localePath, useTranslations, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  /** 로케일 접두사를 뺀 경로. hreflang 과 언어 스위처가 이걸 쓴다. */
+  path: string;
+  title: string;
+  description?: string;
+  /** 번역이 있는 로케일. 없으면 스위처에서 비활성 처리. */
+  available?: Locale[];
+  /** 목록/검색 페이지처럼 검색 색인에 넣지 않을 페이지 */
+  noIndex?: boolean;
+}
+
+const { locale, path, title, description, available, noIndex } = Astro.props;
+const t = useTranslations(locale);
+const site = Astro.site ?? new URL('https://blog.cawcaw253.com');
+const canonical = new URL(localePath(locale, path), site);
+---
+
+<!doctype html>
+<html lang={LOCALE_TAGS[locale]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={canonical.href} />
+
+    {/* 로케일 간 관계를 검색엔진에 알린다. 번역이 있는 것만 선언. */}
+    {
+      (available ?? LOCALES).map((l) => (
+        <link rel="alternate" hreflang={LOCALE_TAGS[l]} href={new URL(localePath(l, path), site).href} />
+      ))
+    }
+    <link rel="alternate" hreflang="x-default" href={new URL(localePath('ko', path), site).href} />
+
+    <meta property="og:title" content={title} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical.href} />
+    {description && <meta property="og:description" content={description} />}
+
+    {/* FOUC 방지: 페인트 전에 data-theme 을 확정한다. */}
+    <script is:inline>
+      (() => {
+        const saved = localStorage.getItem('theme');
+        document.documentElement.dataset.theme =
+          saved ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      })();
+    </script>
+  </head>
+
+  <body class="flex min-h-dvh flex-col bg-base-100 text-base-content antialiased">
+    {/* 헤더/푸터는 검색 색인에서 뺀다. 전 페이지에 반복되어 결과를 오염시킨다. */}
+    <div data-pagefind-ignore>
+      <Header locale={locale} path={path} available={available} />
+    </div>
+
+    <main class="mx-auto w-full max-w-5xl flex-1 px-4 py-10" data-pagefind-ignore={noIndex ? 'all' : undefined}>
+      <slot />
+    </main>
+
+    <footer class="footer footer-center border-t border-base-300 p-8 text-sm opacity-60" data-pagefind-ignore>
+      <p>&copy; {new Date().getFullYear()} HoSeong Lee &middot; {t('site.tagline')}</p>
+    </footer>
+  </body>
+</html>

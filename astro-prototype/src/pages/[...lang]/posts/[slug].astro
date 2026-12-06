@@ -1,0 +1,70 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import TagChips from '../../../components/TagChips.astro';
+import { getPostsByLocale, getTranslatedLocales } from '../../../lib/feed';
+import { DEFAULT_LOCALE, LOCALES, formatDate, useTranslations, type Locale } from '../../../i18n/ui';
+
+export async function getStaticPaths() {
+  const paths = [];
+
+  for (const locale of LOCALES) {
+    const posts = await getPostsByLocale(locale);
+    for (const { slug, entry, isFallback } of posts) {
+      paths.push({
+        // ko 는 lang 이 undefined => /posts/<slug>/ (기존 Chirpy URL 그대로)
+        params: { lang: locale === DEFAULT_LOCALE ? undefined : locale, slug },
+        props: { locale, entry, isFallback, slug },
+      });
+    }
+  }
+
+  return paths;
+}
+
+const { locale, entry, isFallback, slug } = Astro.props;
+const t = useTranslations(locale);
+const { Content } = await render(entry);
+const available = await getTranslatedLocales(slug);
+---
+
+<BaseLayout
+  locale={locale}
+  path={`/posts/${slug}`}
+  title={`${entry.data.title} · cawcaw253`}
+  description={entry.data.description}
+  available={available}
+>
+  <article class="mx-auto max-w-3xl" data-pagefind-body>
+    <header class="mb-8 border-b border-base-300 pb-6">
+      <h1 class="text-3xl font-bold tracking-tight">{entry.data.title}</h1>
+
+      <div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm opacity-60">
+        <time datetime={entry.data.date.toISOString()} class="font-mono">
+          {formatDate(entry.data.date, locale)}
+        </time>
+        {entry.data.categories.length > 0 && <span>&middot; {entry.data.categories.join(' / ')}</span>}
+      </div>
+
+      {
+        isFallback && (
+          <div role="status" class="alert alert-warning alert-soft mt-4 text-sm">
+            <span>{t('post.untranslated')}</span>
+          </div>
+        )
+      }
+    </header>
+
+    <div class="prose prose-base max-w-none">
+      <Content />
+    </div>
+
+    {
+      entry.data.tags.length > 0 && (
+        <div class="mt-12 border-t border-base-300 pt-6" data-pagefind-ignore>
+          <TagChips tags={entry.data.tags} locale={locale} />
+        </div>
+      )
+    }
+  </article>
+</BaseLayout>

@@ -1,0 +1,43 @@
+# 외부에 쓴 글. 상세 페이지 없이 피드에 섞여 바로 외부로 나간다.
+# title/description 은 문자열 하나만 줘도 되고, 로케일 맵으로 줘도 된다.
+
+- id: aws-eks-networking-deep-dive
+  title:
+    ko: EKS 네트워킹 심화 - VPC CNI 가 IP 를 할당하는 방식
+    en: 'EKS networking deep dive: how VPC CNI assigns IPs'
+    ja: EKS ネットワーキング詳解 - VPC CNI の IP 割り当て
+  description:
+    ko: ENI 와 보조 IP 풀이 어떻게 Pod IP 로 이어지는지 다뤘습니다.
+    en: How ENIs and warm IP pools become Pod IPs.
+  url: https://aws.amazon.com/blogs/containers/
+  date: 2026-03-14
+  source: AWS Containers Blog
+  tags:
+    - eks
+    - networking
+
+- id: karpenter-consolidation-talk
+  title:
+    ko: Karpenter Consolidation 실전 튜닝 (발표)
+    en: 'Tuning Karpenter consolidation in production (talk)'
+    ja: Karpenter Consolidation 実践チューニング（発表）
+  url: https://www.youtube.com/@awskorea
+  date: 2026-06-02
+  source: AWS Summit Seoul
+  tags:
+    - karpenter
+    - eks
+    - cost
+
+# locales 를 지정하면 그 로케일에서만 노출된다.
+# 한국어로만 쓴 글을 영어 피드에 흘리지 않으려면 이렇게 쓴다.
+- id: kubernetes-lease-korean-only
+  title: Kubernetes Lease 오브젝트로 리더 선출 구현하기
+  url: https://blog.cawcaw253.com/posts/kubernetes-lease/
+  date: 2024-04-05
+  source: 개인 블로그 (구 Chirpy)
+  locales:
+    - ko
+  tags:
+    - kubernetes
+    - lease

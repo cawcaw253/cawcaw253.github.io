@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { localeStaticPaths } from '../../lib/paths';
+import { useTranslations, type Locale } from '../../i18n/ui';
+
+export const getStaticPaths = localeStaticPaths;
+
+const { locale } = Astro.props as { locale: Locale };
+const t = useTranslations(locale);
+
+const body: Record<Locale, string> = {
+  ko: 'AWS 에서 일하는 DevOps 엔지니어입니다. 쿠버네티스와 네트워킹을 주로 다룹니다.',
+  en: 'DevOps engineer at AWS. Mostly Kubernetes and networking.',
+  ja: 'AWS の DevOps エンジニアです。主に Kubernetes とネットワーキングを扱っています。',
+};
+---
+
+<BaseLayout locale={locale} path="/about" title={`${t('nav.about')} · cawcaw253`}>
+  <article class="prose max-w-none">
+    <h1>{t('nav.about')}</h1>
+    <p>{body[locale]}</p>
+  </article>
+</BaseLayout>

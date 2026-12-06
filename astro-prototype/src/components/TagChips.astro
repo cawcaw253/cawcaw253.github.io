@@ -1,0 +1,28 @@
+---
+import { localePath, type Locale } from '../i18n/ui';
+
+interface Props {
+  tags: string[];
+  locale: Locale;
+  /** 현재 보고 있는 태그는 강조한다. */
+  active?: string;
+  class?: string;
+}
+
+const { tags, locale, active, class: className } = Astro.props;
+---
+
+<ul class:list={['flex flex-wrap gap-1.5', className]}>
+  {
+    tags.map((tag) => (
+      <li>
+        <a
+          href={localePath(locale, `/tags/${encodeURIComponent(tag)}`)}
+          class:list={['tag-chip', tag === active && 'tag-chip-active']}
+        >
+          {tag}
+        </a>
+      </li>
+    ))
+  }
+</ul>

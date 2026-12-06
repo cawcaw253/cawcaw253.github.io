@@ -1,0 +1,103 @@
+---
+import LangSwitcher from './LangSwitcher.astro';
+import { localePath, useTranslations, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  path: string;
+  available?: Locale[];
+}
+
+const { locale, path, available } = Astro.props;
+const t = useTranslations(locale);
+
+const nav = [
+  { href: '/posts', label: t('nav.posts') },
+  { href: '/diagrams', label: t('nav.diagrams') },
+  { href: '/tags', label: t('nav.tags') },
+  { href: '/about', label: t('nav.about') },
+];
+
+const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
+---
+
+<header class="sticky top-0 z-10 border-b border-base-300 bg-base-100/85 backdrop-blur-md">
+  <div class="navbar mx-auto min-h-14 max-w-5xl gap-1 px-4 py-0">
+    <a href={localePath(locale, '/')} class="btn btn-ghost px-2 font-mono text-base font-bold">cawcaw253</a>
+
+    <nav class="flex-1 overflow-x-auto" aria-label="Main">
+      <ul class="menu menu-horizontal menu-sm flex-nowrap gap-0.5 px-0">
+        {
+          nav.map((item) => (
+            <li>
+              <a
+                href={localePath(locale, item.href)}
+                aria-current={isActive(item.href) ? 'page' : undefined}
+                class:list={['whitespace-nowrap', isActive(item.href) && 'menu-active font-semibold']}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <a
+      href={localePath(locale, '/search')}
+      class:list={['btn btn-ghost btn-sm btn-square', isActive('/search') && 'btn-active']}
+      aria-label={t('nav.search')}
+      title={t('nav.search')}
+    >
+      <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="M16.5 16.5L21 21"></path>
+      </svg>
+    </a>
+
+    <LangSwitcher locale={locale} path={path} available={available} />
+
+    <button type="button" class="btn btn-ghost btn-sm btn-square" aria-label="Toggle theme" data-theme-toggle>
+      <svg
+        class="size-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        data-theme-icon="light"
+      >
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"></path>
+      </svg>
+      <svg
+        class="hidden size-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        data-theme-icon="dark"
+      >
+        <path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"></path>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<script>
+  const root = document.documentElement;
+
+  function syncIcons() {
+    const dark = root.dataset.theme === 'dark';
+    document.querySelector<HTMLElement>('[data-theme-icon="light"]')?.classList.toggle('hidden', dark);
+    document.querySelector<HTMLElement>('[data-theme-icon="dark"]')?.classList.toggle('hidden', !dark);
+  }
+
+  syncIcons();
+
+  document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    localStorage.setItem('theme', next);
+    syncIcons();
+  });
+</script>

@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import DiagramCard from '../../../components/DiagramCard.astro';
+import TagChips from '../../../components/TagChips.astro';
+import { localeStaticPaths } from '../../../lib/paths';
+import { getDiagramItems } from '../../../lib/feed';
+import { useTranslations, type Locale } from '../../../i18n/ui';
+
+export const getStaticPaths = localeStaticPaths;
+
+const { locale } = Astro.props as { locale: Locale };
+const t = useTranslations(locale);
+const diagrams = await getDiagramItems(locale);
+
+// 다이어그램에 달린 태그만 모아 상단에 필터로 노출한다.
+const tags = [...new Set(diagrams.flatMap((d) => d.tags))].sort();
+---
+
+<BaseLayout
+  locale={locale}
+  path="/diagrams"
+  noIndex
+  title={`${t('diagrams.title')} · cawcaw253`}
+  description={t('diagrams.lead')}
+>
+  <section class="mb-8">
+    <h1 class="text-3xl font-bold tracking-tight">{t('diagrams.title')}</h1>
+    <p class="mt-2 opacity-70">{t('diagrams.lead')}</p>
+    {tags.length > 0 && <TagChips tags={tags} locale={locale} class="mt-4" />}
+  </section>
+
+  {
+    diagrams.length === 0 ? (
+      <p class="opacity-60">{t('diagrams.empty')}</p>
+    ) : (
+      <div class="grid grid-cols-2 gap-5 md:grid-cols-3">
+        {diagrams.map((d) => (
+          <DiagramCard
+            title={d.title}
+            date={d.date}
+            href={d.href}
+            cover={d.cover}
+            figureCount={d.figureCount}
+            locale={locale}
+          />
+        ))}
+      </div>
+    )
+  }
+</BaseLayout>
