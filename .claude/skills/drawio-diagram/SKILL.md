@@ -249,6 +249,8 @@ rm -rf dist .astro node_modules/.astro public/diagrams src/generated
 - draw.io desktop: `brew install --cask drawio` (binary at
   `/Applications/draw.io.app/Contents/MacOS/draw.io`). `render.mjs` fails with an
   install hint if it is missing.
-- **Unverified:** running the draw.io CLI on a Linux CI runner. It is an Electron
-  app and may need a virtual display. If CI turns out not to work, commit the
-  generated SVGs instead of gitignoring them.
+- CI: the workflow installs the same draw.io `.deb` and runs the build under
+  `xvfb-run -a` — Electron needs a display, and the `.deb` must be installed
+  *without* `--no-install-recommends` or its runtime libraries are missing. Verified
+  on `ubuntu-latest`: 12/12 figures converted. That is why the generated SVGs stay
+  gitignored.
