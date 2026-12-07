@@ -1,6 +1,5 @@
 ---
 title: 'git은 어떻게 동작할까? | git 톺아보기'
-description: 'git 을 persistent map 과 content tracker 두 층으로 나눠 보고, 내부 오브젝트부터 따라가 봅니다.'
 date: 2023-03-17 18:43:00 +0900
 categories:
   - git
@@ -185,6 +184,8 @@ Apple Pie
   ~/lhs/git-test   main ❯ git cat-file -p 67b3562eb527a95ee72c62feb90556698511ff61                                      base
 Put your recipes in this directory, one recipe per file
   ~/lhs/git-test   main ❯
+
+---
 
 ---
 

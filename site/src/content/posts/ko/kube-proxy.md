@@ -1,6 +1,6 @@
 ---
 title: '[Kubernetes Deep Dive] Kube-Proxy'
-description: 'Service 와 Pod 의 매핑을 유지하는 kube-proxy 가 어떤 모드로 어떻게 동작하는지 정리합니다.'
+description: 'Kubernetes에서 필수적으로 사용되는 kube proxy가 어떤 이유에서 필요하고 어떻게 사용되는가 및 동작 방식 대한 내용을 중점적으로 작성했습니다.'
 date: 2024-03-09 21:55:00 +0900
 categories:
   - Kubernetes

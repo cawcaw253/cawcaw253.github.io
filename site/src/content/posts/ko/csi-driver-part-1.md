@@ -1,6 +1,6 @@
 ---
 title: '[Kubernetes Deep Dive] CSI Driver - Part 1'
-description: 'CSI Driver 의 컨트롤러·노드 컴포넌트 구성을 정리하고, 실제로 겪은 볼륨 마운트 이슈를 추적합니다.'
+description: 'Kubernetes에서 csi-driver가 실제로 어떻게 구성되고 동작하는가에 대해서 내용을 정리했습니다. 전반적인 Container Storage Interface 메커니즘에 대해서 설명이 포함되어 있습니다.'
 date: 2024-03-22 17:55:00 +0900
 categories:
   - Kubernetes

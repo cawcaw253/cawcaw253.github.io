@@ -1,6 +1,6 @@
 ---
 title: '[Kubernetes Deep Dive] Lease'
-description: 'Node Heartbeat 와 리더 선출에 쓰이는 Lease 오브젝트를, 노드 삭제·재등록 실습과 감사 로그로 확인합니다.'
+description: 'Kubernetes의 Node Health Check에 사용되는 Lease에 대해 Deep Dive하여 공부한 내용을 정리했습니다. Node의 kubelet이 어떻게 Heartbeat 동작을 하는지 이 과정에서 Lease 오브젝트가 어떻게 사용되는지에 대한 내용이 포함되어 있습니다.'
 date: 2024-04-05 20:49:00 +0900
 categories:
   - Kubernetes
