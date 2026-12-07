@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { satteri } from '@astrojs/markdown-satteri';
 import { satteriDiagramTheme } from './src/plugins/satteri-diagram-theme.mjs';
@@ -30,6 +31,22 @@ export default defineConfig({
       mdastPlugins: [satteriDiagramTheme, satteriKramdownIal, satteriWikiImage],
     }),
   },
+
+  // `/sitemap-index.xml` + `/sitemap-0.xml` 을 만든다. `public/robots.txt` 가
+  // 인덱스를 가리킨다.
+  //
+  // i18n 을 넘기면 각 URL 에 로케일 대안을 xhtml:link 로 달아 준다. 키 이름은
+  // hreflang 값으로 나가므로 `LOCALE_TAGS` 와 같은 지역 없는 태그를 쓴다.
+  integrations: [
+    sitemap({
+      i18n: {
+        defaultLocale: 'ko',
+        locales: { ko: 'ko', en: 'en', ja: 'ja' },
+      },
+      // 피드는 문서가 아니라 구독 엔드포인트다. 색인 대상이 아니다.
+      filter: (page) => !page.endsWith('/feed.xml'),
+    }),
+  ],
 
   vite: {
     plugins: [tailwindcss()],

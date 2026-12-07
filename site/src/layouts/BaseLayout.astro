@@ -38,6 +38,14 @@ const canonical = new URL(localePath(locale, path), site);
     }
     <link rel="alternate" hreflang="x-default" href={new URL(localePath('ko', path), site).href} />
 
+    {/* 리더가 자동으로 찾을 수 있게 현재 로케일 피드를 선언한다. */}
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`cawcaw253 (${LOCALE_TAGS[locale]})`}
+      href={new URL(localePath(locale, '/feed.xml'), site).href}
+    />
+
     <meta property="og:title" content={title} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical.href} />

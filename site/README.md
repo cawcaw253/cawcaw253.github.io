@@ -239,10 +239,20 @@ GitHub Pages 로 올린다. 러너에 draw.io 데스크톱(.deb)과 xvfb 를 깔
 **이 워크플로우는 아직 CI 에서 실행해 본 적이 없다.** 처음에는
 `workflow_dispatch` 로 수동 실행해서 draw.io 단계를 확인할 것.
 
+## 피드 / 색인
+
+| 경로 | 내용 |
+| --- | --- |
+| `/feed.xml` | RSS 2.0. Chirpy 가 쓰던 주소를 그대로 유지한다 (그쪽은 Atom 이었다) |
+| `/en/feed.xml`, `/ja/feed.xml` | 로케일별 피드 |
+| `/sitemap-index.xml` | `@astrojs/sitemap` 이 생성. 각 URL 에 로케일 대안을 달아 준다 |
+| `/robots.txt` | `public/` 의 정적 파일. 사이트맵 인덱스를 가리킨다 |
+
+피드 항목은 글 + 외부 링크 + 다이어그램이다 (첫 화면 타임라인과 동일).
+`@astrojs/rss` 의 항목 타입에는 `guid` 가 없고 `link` 에서 자동으로 만든다.
+
 ## 아직 안 넣은 것
 
-- RSS(`/feed.xml`), `robots.txt`, `sitemap.xml` — Chirpy 가 만들어 주던
-  것들이고 지금은 없다. `/feed.xml` 은 기존 구독자가 쓰던 URL 이다.
 - Giscus 댓글
 - 아카이브(연도별) 페이지
 - en/ja 번역 (기계 구조는 다 있고 번역문만 없다. 지금은 전부 ko 폴백)
