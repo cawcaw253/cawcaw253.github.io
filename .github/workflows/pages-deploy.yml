@@ -54,7 +54,7 @@ jobs:
       # draw.io 를 깐다. .deb 가 126MB 라 캐시해서 매번 내려받지 않는다.
       - name: Cache draw.io package
         id: drawio-cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: /tmp/drawio.deb
           key: drawio-deb-${{ env.DRAWIO_VERSION }}
