@@ -92,45 +92,13 @@ function corednsQuery() {
 }
 
 /**
- * Kuberix 이력 옆에 붙는 그림. Spring Boot 앱을 Kubernetes 로 옮긴 일을
- * 가리킨다.
- *
- * 소개 페이지의 이미지 칸은 넓어도 300px 안쪽이라 노드를 네 개로 묶었다.
- * 아키텍처를 설명하려는 그림이 아니라 "무엇을 했는지" 를 한눈에 보이려는
- * 그림이므로, 늘리는 대신 줄였다.
- */
-function kuberixK8s() {
-  const cells = [
-    icon({ id: 'cli', label: L('client'), resIcon: ICON.user, x: 20, y: 110 }),
-
-    group({
-      id: 'k8s',
-      label: L('k8sBox'),
-      x: 170,
-      y: 20,
-      w: 330,
-      h: 270,
-      stroke: '#326CE5',
-      fill: '#F3F7FE',
-      fontColor: '#2451A8',
-    }),
-    // svc 는 cli 와 중심 y 를 맞춘다. 10px 만 어긋나도 직교 라우터가 꺾임을 넣는다.
-    icon({ id: 'svc', label: L('svcEntry'), resIcon: ICON.k8sSvc, x: 40, y: 90, parent: 'k8s' }),
-    icon({ id: 'pod1', label: L('springPod'), resIcon: ICON.k8sPod, x: 210, y: 20, parent: 'k8s' }),
-    icon({ id: 'pod2', label: L('springPod'), resIcon: ICON.k8sPod, x: 210, y: 160, parent: 'k8s' }),
-
-    connect({ id: 'e1', from: 'cli', to: 'svc' }),
-    connect({ id: 'e2', from: 'svc', to: 'pod1' }),
-    connect({ id: 'e3', from: 'svc', to: 'pod2' }),
-  ];
-  return mxfile('kuberix-k8s', cells, { width: 520, height: 310 });
-}
-
-/**
  * 소개 페이지 등 글이 아닌 곳에서 쓰는 그림.
  * `public/diagrams/site/<name>.<locale>[.dark].svg` 로 나간다.
+ *
+ * 지금은 비어 있다. Kuberix 이력에 대체 그림으로 넣었던 K8s 다이어그램을
+ * 지웠다 — 사진으로 바뀌어 쓰이지 않는다.
  */
-export const SITE_FIGURES = [['kuberix-k8s', kuberixK8s]];
+export const SITE_FIGURES = [];
 
 /** 글 본문용. 전부 로케일별로 굽는다. */
 export const POST_FIGURES = [

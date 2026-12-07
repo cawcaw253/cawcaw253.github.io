@@ -13,10 +13,7 @@
     "coredns": "CoreDNS Pod",
     "upstream": "업스트림 DNS",
     "nsQuery": "nameserver 질의",
-    "externalDomain": "외부 도메인",
-    "k8sBox": "Kubernetes",
-    "svcEntry": "Service",
-    "springPod": "Spring Boot"
+    "externalDomain": "외부 도메인"
   },
   "en": {
     "client": "Client",
@@ -32,10 +29,7 @@
     "coredns": "CoreDNS Pod",
     "upstream": "Upstream DNS",
     "nsQuery": "nameserver query",
-    "externalDomain": "external domain",
-    "k8sBox": "Kubernetes",
-    "svcEntry": "Service",
-    "springPod": "Spring Boot"
+    "externalDomain": "external domain"
   },
   "ja": {
     "client": "クライアント",
@@ -51,9 +45,6 @@
     "coredns": "CoreDNS Pod",
     "upstream": "アップストリーム DNS",
     "nsQuery": "nameserver 問い合わせ",
-    "externalDomain": "外部ドメイン",
-    "k8sBox": "Kubernetes",
-    "svcEntry": "Service",
-    "springPod": "Spring Boot"
+    "externalDomain": "外部ドメイン"
   }
 }

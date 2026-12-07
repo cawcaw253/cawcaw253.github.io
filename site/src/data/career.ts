@@ -55,6 +55,14 @@ export const CAREER: Job[] = [
           ja: 'AWS ロゴのあるオフィスの壁の前',
         },
       },
+      {
+        src: '/images/about/aws-amazon-sign.jpg',
+        alt: {
+          ko: 'amazon 사인 앞에서',
+          en: 'In front of the amazon sign',
+          ja: 'amazon のサインの前で',
+        },
+      },
     ],
     work: [
       {
@@ -103,6 +111,14 @@ export const CAREER: Job[] = [
           ja: '板橋のハンファ社屋',
         },
       },
+      {
+        src: '/images/about/hanwha-expo.jpg',
+        alt: {
+          ko: '전시회의 한화비전 부스',
+          en: 'The Hanwha Vision booth at a trade show',
+          ja: '展示会のハンファビジョンブース',
+        },
+      },
     ],
     to: '2023.11',
     work: [
@@ -135,14 +151,6 @@ export const CAREER: Job[] = [
     from: '2021.11',
     to: '2022.05',
     images: [
-      {
-        src: '/diagrams/site/kuberix-k8s.{locale}.svg',
-        alt: {
-          ko: 'Spring Boot 애플리케이션을 Kubernetes Service 와 Pod 로 옮긴 구조',
-          en: 'Spring Boot applications moved onto Kubernetes Services and Pods',
-          ja: 'Spring Boot アプリケーションを Kubernetes の Service と Pod へ移した構成',
-        },
-      },
       {
         src: '/images/about/kuberix-kyoto.jpg',
         alt: {
