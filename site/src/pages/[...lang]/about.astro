@@ -1,37 +1,30 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { localeStaticPaths } from '../../lib/paths';
-import { useTranslations, type Locale } from '../../i18n/ui';
+import { pickText, useTranslations, type Locale } from '../../i18n/ui';
+import { CAREER, type Job } from '../../data/career';
 
 export const getStaticPaths = localeStaticPaths;
 
 const { locale } = Astro.props as { locale: Locale };
 const t = useTranslations(locale);
 
-/**
- * 소개 본문. 문단 배열이라 로케일마다 길이가 달라도 된다.
- *
- * 자격증과 발행 식별번호는 일부러 넣지 않았다. 블로그 소개는 이력서가
- * 아니고, 만료일이 있는 항목은 관리하지 않으면 금방 틀린 정보가 된다.
- */
-const body: Record<Locale, string[]> = {
+/** 소개. 문단 배열이라 로케일마다 길이가 달라도 된다. */
+const lead: Record<Locale, string[]> = {
   ko: [
-    'Amazon Web Services 에서 Cloud Support Engineer 로 일합니다. Amazon EKS 와 컨테이너 워크로드, 그리고 Amazon Q Developer · Kiro · AWS DevOps Agent 같은 생성형 AI 개발자 도구의 기술 지원을 담당하며 두 영역 모두 SME 로 활동하고 있습니다.',
-    '마주친 문제를 해결하는 데서 끝내지 않고, 다른 사람에게 도움이 되는 형태로 정리해 남기는 일을 중요하게 생각합니다. AWS 공식 블로그와 re:Post 에 글을 쓰고, EKS 인시던트 대응을 자동화하는 Kubernetes Operator 를 오픈소스로 공개했으며, AWS 행사와 커뮤니티에서 세션과 핸즈온 워크샵을 진행합니다.',
-    '요즘은 EKS 를 멀티모델 · 에이전트 워크로드의 공통 런타임으로 운영하는 주제(AI on EKS, AgentOps)에 집중하고 있습니다.',
-    '그 전에는 한화비전과 Kuberix 에서 DevOps 엔지니어로, 도쿄에서 개발자로 일했습니다.',
+    'Amazon Web Services 에서 Cloud Support Engineer(Deployment)로 Amazon EKS 와 컨테이너 워크로드, 그리고 Amazon Q Developer · Kiro · AWS DevOps Agent 같은 생성형 AI 개발자 도구의 기술 지원을 담당하고 있습니다. 두 영역 모두 SME(Subject Matter Expert) 로 활동하고 있습니다.',
+    '현장에서 마주친 문제를 해결하는 데서 끝내지 않고, 다른 사람에게 도움이 되거나 인사이트를 줄 수 있는 형태로 정리해 남기는 일을 중요하게 생각합니다. AWS 공식 블로그와 re:Post 에 글을 쓰고, EKS 인시던트 대응을 자동화하는 Kubernetes Operator 를 오픈소스로 공개했으며, AWS 주최 행사와 커뮤니티에서 세션과 핸즈온 워크샵을 진행합니다.',
+    '최근에는 EKS 를 멀티모델 · 에이전트 워크로드의 공통 런타임으로 운영하는 주제(AI on EKS, AgentOps)에 집중하고 있습니다.',
   ],
   en: [
-    'I work at Amazon Web Services as a Cloud Support Engineer, supporting Amazon EKS and container workloads alongside generative AI developer tools — Amazon Q Developer, Kiro, and AWS DevOps Agent. I am a subject matter expert in both areas.',
-    'I try not to stop at the fix. I write for the AWS blogs and re:Post, I open-sourced a Kubernetes Operator that automates EKS incident response, and I run sessions and hands-on workshops at AWS events and in the community.',
+    'I work at Amazon Web Services as a Cloud Support Engineer (Deployment), supporting Amazon EKS and container workloads alongside generative AI developer tools — Amazon Q Developer, Kiro and AWS DevOps Agent. I am a subject matter expert in both areas.',
+    'I try not to stop at the fix. What matters to me is writing the problem up in a form that helps someone else or gives them something to work from. I write for the AWS blogs and re:Post, I open-sourced a Kubernetes Operator that automates EKS incident response, and I run sessions and hands-on workshops at AWS events and in the community.',
     'Lately my focus has been running EKS as a common runtime for multi-model and agent workloads — AI on EKS and AgentOps.',
-    'Before AWS I was a DevOps engineer at Hanwha Vision and Kuberix, and a developer in Tokyo.',
   ],
   ja: [
-    'Amazon Web Services で Cloud Support Engineer として、Amazon EKS とコンテナワークロード、および Amazon Q Developer・Kiro・AWS DevOps Agent といった生成 AI 開発者ツールの技術支援を担当しています。どちらの領域でも SME を務めています。',
-    '直面した問題を解決して終わりにせず、他の人の役に立つ形にまとめて残すことを大切にしています。AWS 公式ブログと re:Post に記事を書き、EKS のインシデント対応を自動化する Kubernetes Operator をオープンソースで公開し、AWS のイベントやコミュニティでセッションとハンズオンワークショップを行っています。',
+    'Amazon Web Services で Cloud Support Engineer (Deployment) として、Amazon EKS とコンテナワークロード、および Amazon Q Developer・Kiro・AWS DevOps Agent といった生成 AI 開発者ツールの技術支援を担当しています。どちらの領域でも SME (Subject Matter Expert) を務めています。',
+    '現場で直面した問題を解決して終わりにせず、他の人の役に立つ、あるいはインサイトを与えられる形にまとめて残すことを大切にしています。AWS 公式ブログと re:Post に記事を書き、EKS のインシデント対応を自動化する Kubernetes Operator をオープンソースで公開し、AWS 主催イベントやコミュニティでセッションとハンズオンワークショップを行っています。',
     '最近は EKS をマルチモデル・エージェントワークロードの共通ランタイムとして運用するテーマ（AI on EKS、AgentOps）に注力しています。',
-    'AWS の前は Hanwha Vision と Kuberix で DevOps エンジニア、東京で開発者として働いていました。',
   ],
 };
 
@@ -39,19 +32,90 @@ const links = [
   { label: 'GitHub', href: 'https://github.com/cawcaw253' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/hoseong-lee-abb222253/' },
 ];
+
+const period = (j: Job) => `${j.from} – ${j.to ?? t('about.present')}`;
 ---
 
-<BaseLayout
-  locale={locale}
-  path="/about"
-  title={`${t('nav.about')} · cawcaw253`}
-  description={body[locale][0]}
->
-  {/* 글 상세와 같은 폭. prose 기본값(65ch)보다 넓어서 한국어 문단이 자연스럽다. */}
+<BaseLayout locale={locale} path="/about" title={`${t('nav.about')} · cawcaw253`} description={lead[locale][0]}>
   <article class="prose prose-base mx-auto max-w-3xl">
     <h1>{t('nav.about')}</h1>
-    {body[locale].map((p) => <p>{p}</p>)}
+    {lead[locale].map((p) => <p>{p}</p>)}
+  </article>
 
+  {/*
+    경력은 본문 폭(max-w-3xl) 밖으로 꺼낸다. 좌우 교차 배치는 한 칸이 전체
+    폭의 절반이라, 3xl 안에 넣으면 한쪽이 370px 밖에 안 되어 한국어 불릿이
+    줄마다 끊긴다. main 이 이미 max-w-5xl 이므로 거기까지 쓴다.
+  */}
+  <section class="mt-12">
+    {/* 제목만 본문 폭에 맞춰 h1 과 왼쪽 끝을 맞춘다. 타임라인은 더 넓게 쓴다. */}
+    <h2 class="mx-auto max-w-3xl text-2xl font-bold">{t('about.career')}</h2>
+
+    {/*
+      박스를 좌우로 번갈아 둔다. 그래서 `timeline-snap-icon` 과 점의 수동
+      오프셋을 **쓰지 않는다** — 그 둘이 연결선을 끊던 원인이었다.
+      snap-icon 은 첫 행을 .5rem 으로 줄여 위쪽 hr 을 8px 토막으로 만들고,
+      점에 준 mt 는 점만 아래로 내려 선 밖으로 빼낸다. 기본 상태로 두면
+      위아래 행이 1fr 로 균등 분할되어 점이 가운데에 오고 두 hr 이 이어진다.
+
+      `max-lg:timeline-compact` — daisyUI 에 timeline-normal 이 없어서
+      "큰 화면에서만 교차" 를 직접 켤 수 없다. 대신 lg 미만에서만 compact 를
+      켜서 좁은 화면은 한 줄로 쌓는다.
+
+      timeline-box 의 기본값은 패딩 .5rem/1rem 에 글자 .75rem 이다.
+      내용이 많은 박스에는 너무 빡빡해서 p-6 과 text-sm 으로 덮는다.
+    */}
+    <ul class="timeline timeline-vertical mt-6 max-lg:timeline-compact">
+      {
+        CAREER.map((j, i) => {
+          /* 짝수는 왼쪽, 홀수는 오른쪽. compact 가 켜지면 둘 다 오른쪽으로 모인다. */
+          const side = i % 2 === 0 ? 'timeline-start' : 'timeline-end';
+          return (
+            <li>
+              {i > 0 && <hr />}
+              <div class="timeline-middle">
+                <span class="bg-primary block size-3 rounded-full"></span>
+              </div>
+              {/*
+                가운데 축과의 간격을 margin 이 아니라 **width** 로 만든다.
+                `w-full` 에 `mx-*` 를 같이 주면 박스 폭이 100% 인 채로 마진이
+                바깥에 더해져, 그만큼 그리드 칸을 넘어 축 반대편으로 삐져
+                나간다. 폭을 줄이면 place-self 가 박스를 바깥쪽 변에 붙이므로
+                줄어든 만큼이 축 쪽 여백이 되고 넘칠 일이 없다.
+              */}
+              <div class={`${side} timeline-box my-5 w-full p-6 text-sm lg:w-[calc(100%-1.5rem)]`}>
+                <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <p class="text-base font-semibold">
+                    {pickText(j.org, locale)}
+                    <span class="text-sm font-normal opacity-70"> · {pickText(j.role, locale)}</span>
+                  </p>
+                  {/* tabular-nums 가 없으면 자리마다 숫자 폭이 달라 오른쪽 끝이 들쭉날쭉해진다. */}
+                  <p class="tabular-nums whitespace-nowrap opacity-60">
+                    {period(j)} · {pickText(j.where, locale)}
+                  </p>
+                </div>
+                {
+                  j.work.map((group) => (
+                    <div class="mt-4">
+                      <p class="font-medium opacity-80">{pickText(group.heading, locale)}</p>
+                      <ul class="mt-2 list-disc space-y-1.5 ps-5 opacity-75">
+                        {group.items.map((it) => (
+                          <li>{pickText(it, locale)}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))
+                }
+              </div>
+              {i < CAREER.length - 1 && <hr />}
+            </li>
+          );
+        })
+      }
+    </ul>
+  </section>
+
+  <article class="prose prose-base mx-auto mt-12 max-w-3xl">
     <ul>
       {
         links.map((l) => (
