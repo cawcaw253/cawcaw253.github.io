@@ -13,7 +13,7 @@ const t = useTranslations(locale);
 const lead: Record<Locale, string[]> = {
   ko: [
     'Amazon Web Services 에서 Cloud Support Engineer(Deployment)로 Amazon EKS 와 컨테이너 워크로드, 그리고 Amazon Q Developer · Kiro · AWS DevOps Agent 같은 생성형 AI 개발자 도구의 기술 지원을 담당하고 있습니다. 두 영역 모두 SME(Subject Matter Expert) 로 활동하고 있습니다.',
-    '현장에서 마주친 문제를 해결하는 데서 끝내지 않고, 다른 사람에게 도움이 되거나 인사이트를 줄 수 있는 형태로 정리해 남기는 일을 중요하게 생각합니다. AWS 공식 블로그와 re:Post 에 글을 쓰고, EKS 인시던트 대응을 자동화하는 Kubernetes Operator 를 오픈소스로 공개했으며, AWS 주최 행사와 커뮤니티에서 세션과 핸즈온 워크샵을 진행합니다.',
+    '현장에서 마주친 문제를 해결하는 데서 끝내지 않고, 다른 사람에게 도움이 되거나 인사이트를 줄 수 있는 형태로 정리해 남기는 일을 중요하게 생각합니다. AWS 공식 블로그와 re:Post 에 글을 쓰고, EKS 인시던트 대응을 자동화하는 Kubernetes Operator 를 오픈소스로 공개했으며, AWS 주최 행사와 커뮤니티에서 세션과 핸즈온 워크샵에 참여하고 있습니다.',
     '최근에는 EKS 를 멀티모델 · 에이전트 워크로드의 공통 런타임으로 운영하는 주제(AI on EKS, AgentOps)에 집중하고 있습니다.',
   ],
   en: [
@@ -92,21 +92,29 @@ const period = (j: Job) => `${j.from} – ${j.to ?? t('about.present')}`;
     `items-start` 가 없으면 사진 열이 문단 높이만큼 늘어나 두 장 사이가
     벌어진다.
   */}
-  <div class="grid items-start gap-8 lg:grid-cols-[1fr_20rem]">
+  <div class="grid items-start gap-8 lg:grid-cols-[1fr_24rem]">
     <article class="prose prose-base max-w-none">
       <h1>{t('nav.about')}</h1>
       {lead[locale].map((p) => <p>{p}</p>)}
     </article>
 
-    <div class="grid grid-cols-2 gap-3">
+    {/*
+      경력 타임라인과 같은 교차 배치. 자식이 absolute 라 부모에 높이를 줘야
+      한다 — 안 주면 칸이 0 으로 접힌다.
+    */}
+    <div class="relative mx-auto h-80 w-full max-w-sm">
       {
-        intro.map((img) => (
+        intro.map((img, n) => (
           <img
             src={img.src}
             alt={pickText(img.alt, locale)}
-            loading="lazy"
+            {/* 첫 화면에 보이는 사진이라 lazy 를 걸지 않는다 — 걸면 LCP 가 밀린다. */}
+            fetchpriority="high"
             decoding="async"
-            class="border-base-300 aspect-3/4 w-full rounded-xl border object-cover"
+            class:list={[
+              'border-base-300 absolute h-48 w-64 rounded-xl border object-cover shadow-lg',
+              n === 0 ? 'top-0 left-0 -rotate-6' : 'right-0 bottom-0 rotate-3',
+            ]}
           />
         ))
       }
@@ -176,7 +184,12 @@ const period = (j: Job) => `${j.from} – ${j.to ?? t('about.present')}`;
                       부모에 높이를 줘야 한다 — 안 주면 칸이 0 으로 접힌다.
                       한 장이면 그 틀이 필요 없으니 그냥 둔다.
                     */}
-                    <div class:list={['w-full max-w-72', j.images.length > 1 && 'relative h-56']}>
+                    {/*
+                      프레임 크기(h-32 w-48)는 장수와 무관하게 같다. 한 장일 때
+                      칸을 꽉 채우면 두 장짜리 항목보다 혼자 커 보여서 줄이
+                      들쭉날쭉해진다.
+                    */}
+                    <div class:list={['relative h-56 w-full max-w-72', j.images.length === 1 && 'flex items-center']}>
                       {j.images.map((img, n) => (
                         <img
                           src={img.src.replace('{locale}', locale)}
@@ -184,16 +197,14 @@ const period = (j: Job) => `${j.from} – ${j.to ?? t('about.present')}`;
                           loading="lazy"
                           decoding="async"
                           class:list={[
-                            'border-base-300 rounded-xl border bg-base-100',
-                            j.images!.length > 1
-                              ? [
-                                  'absolute h-32 w-48 shadow-lg',
-                                  /* 사진은 꽉 채워 자르고, 다이어그램은 자르면
-                                     내용이 날아가므로 안에 맞춘다. */
-                                  img.src.endsWith('.svg') ? 'bg-base-100 object-contain p-1' : 'object-cover',
-                                  n === 0 ? 'top-0 left-0 -rotate-6' : 'right-0 bottom-0 rotate-3',
-                                ]
-                              : 'w-full',
+                            'border-base-300 h-32 w-48 rounded-xl border bg-base-100',
+                            /* 사진은 꽉 채워 자르고, 다이어그램은 자르면
+                               내용이 날아가므로 안에 맞춘다. */
+                            img.src.endsWith('.svg') ? 'object-contain p-1' : 'object-cover',
+                            j.images!.length > 1 && [
+                              'absolute shadow-lg',
+                              n === 0 ? 'top-0 left-0 -rotate-6' : 'right-0 bottom-0 rotate-3',
+                            ],
                           ]}
                         />
                       ))}
