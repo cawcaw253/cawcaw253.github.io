@@ -49,14 +49,20 @@ export type FeedItem =
     };
 
 /**
- * 외부 링크는 전 페이지가 읽는데 항목 수가 적어 매번 다시 읽을 이유가 없다.
- * 비어 있을 때 Astro 가 getCollection 호출마다 경고를 찍기도 해서
- * (지금은 항목이 없다) 한 번만 읽는다.
+ * externals / diagrams 는 전 페이지가 읽는데 항목 수가 적어 매번 다시 읽을
+ * 이유가 없다. 비어 있을 때 Astro 가 getCollection 호출마다 경고를 찍기도
+ * 해서(지금 둘 다 비어 있다) 빌드당 한 번만 읽는다.
  */
 let externalsOnce: Promise<CollectionEntry<'externals'>[]> | undefined;
 function getExternals() {
   externalsOnce ??= getCollection('externals');
   return externalsOnce;
+}
+
+let diagramsOnce: Promise<CollectionEntry<'diagrams'>[]> | undefined;
+function getDiagramEntries() {
+  diagramsOnce ??= getCollection('diagrams');
+  return diagramsOnce;
 }
 
 /** posts 컬렉션 id 는 "<locale>/<slug>" 형태다. */
@@ -94,7 +100,7 @@ export async function getTranslatedLocales(slug: string): Promise<Locale[]> {
 
 /** 다이어그램 문서 목록. id 는 "<slug>/index" 형태다. */
 export async function getDiagrams(locale: Locale) {
-  const all = await getCollection('diagrams', ({ data }) => !data.draft);
+  const all = (await getDiagramEntries()).filter(({ data }) => !data.draft);
 
   return all
     .map((entry) => {
