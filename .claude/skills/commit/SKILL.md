@@ -1,6 +1,6 @@
 ---
 name: commit
-description: Write and create a git commit in this repository. Use whenever a commit is requested — "commit this", "커밋해줘", staging and committing work, amending a message, or splitting changes into commits. Covers the Conventional Commits format this repo enforces via commitlint, the English-only rule, what belongs in a commit body, and the repo-specific files that must never be staged.
+description: Write and create a git commit in this repository. Use whenever a commit is requested — "commit this", "커밋해줘", staging and committing work, amending a message, or splitting changes into commits. Covers the repo's Conventional Commits format (which no hook enforces, so it must be self-checked), the English-only rule, what belongs in a commit body, and the paths that must never be staged.
 ---
 
 # Committing in this repository
@@ -9,15 +9,21 @@ description: Write and create a git commit in this repository. Use whenever a co
 
 1. **English only.** Subject and body are written in English, even when the
    conversation is in another language.
-2. **Conventional Commits.** Enforced by `.husky/commit-msg` running commitlint
-   with `@commitlint/config-conventional`. A malformed message is rejected.
+2. **Conventional Commits**, per `.commitlintrc.json`
+   (`@commitlint/config-conventional`). **Nothing checks this automatically — you
+   are the check.** `.husky/commit-msg` exists but does not run: `/etc/gitconfig`
+   sets `core.hooksPath` to git-defender's hook directory machine-wide, `.husky/_/`
+   was never installed, and commitlint is not installed either. Re-read the message
+   against the Format section below before committing. Do not repoint
+   `core.hooksPath` — a security tool owns it.
 3. **AI attribution is allowed.** A `Co-Authored-By: Claude <noreply@anthropic.com>`
    trailer is fine when Claude did the work. Keep it as a trailer at the end, after a
    blank line, so commitlint still parses the message. Do not pass `--author` — the
    commit is authored by the repository's configured git user and the trailer records
    the assistance.
-4. **Never bypass the hook.** No `--no-verify`, no `-c core.hooksPath=/dev/null`.
-   If commitlint rejects the message, fix the message.
+4. **Never disable hooks.** No `--no-verify`, no `-c core.hooksPath=/dev/null`.
+   The hooks that do run here are git-defender's (secret scanning, etc.) and they
+   must stay on.
 
 ## Format
 
@@ -73,17 +79,21 @@ Updated figures.mjs, build.mjs and render.mjs. Also fixed some things.
 
 1. `git status --short` and `git diff --cached --name-only` — read what is actually
    staged.
-2. **This repository is a public GitHub Pages site.** The untracked `temp` file at
-   the repo root holds AWS customer case notes and must never be committed. Confirm
-   it is absent from the staged set:
+2. **This repository is a public GitHub Pages site.** Everything committed here is
+   world-readable. `/temp` — where AWS customer case notes were kept — is in
+   `.gitignore`, but `.gitignore` only covers what it names, so read the staged
+   list rather than trusting it:
 
    ```bash
-   git diff --cached --name-only | grep -x 'temp' && echo "STOP: unstage temp"
+   git diff --cached --name-only
    ```
 
-3. Do not commit `.env`, credentials, or anything under a path that looks like a
-   secret store.
-4. If the working tree mixes unrelated changes, stage and commit them separately
+3. Do not commit `.env`, credentials, `.claude/settings.local.json`, or anything
+   under a path that looks like a secret store.
+4. Generated diagram output (`astro-prototype/public/diagrams/`,
+   `src/generated/`) is deliberately ignored — CI regenerates it with draw.io.
+   Do not add it, even with `-f`.
+5. If the working tree mixes unrelated changes, stage and commit them separately
    rather than writing one vague message.
 
 ## Branching
