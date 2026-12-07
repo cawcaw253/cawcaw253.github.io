@@ -28,9 +28,37 @@ const lead: Record<Locale, string[]> = {
   ],
 };
 
+/**
+ * 링크 미리보기 카드. 슬랙이 링크를 펼칠 때 보여 주는 모양을 따랐다 —
+ * 왼쪽 강조선, 도메인, 제목, 한 줄 설명.
+ *
+ * 서비스 로고는 쓰지 않는다. GitHub·LinkedIn 로고는 타사 상표이고, 링크
+ * 하나 꾸미려고 레포에 상표를 들이는 것은 값이 맞지 않는다. 대신 직접 그린
+ * 중립 글리프를 쓴다.
+ */
 const links = [
-  { label: 'GitHub', href: 'https://github.com/cawcaw253' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/hoseong-lee-abb222253/' },
+  {
+    site: 'github.com',
+    title: 'cawcaw253',
+    href: 'https://github.com/cawcaw253',
+    glyph: 'code',
+    desc: {
+      ko: '이 블로그의 소스와 다이어그램 생성 코드, 그 밖의 작업물.',
+      en: 'The source of this blog, the diagram generator, and other work.',
+      ja: 'このブログのソースと図の生成コード、その他の作業物。',
+    },
+  },
+  {
+    site: 'linkedin.com',
+    title: 'HoSeong Lee',
+    href: 'https://www.linkedin.com/in/hoseong-lee-abb222253/',
+    glyph: 'profile',
+    desc: {
+      ko: '경력과 발행한 글, 발표 이력 전체.',
+      en: 'Full history: roles, published writing and talks.',
+      ja: '経歴と公開した記事、発表履歴のすべて。',
+    },
+  },
 ];
 
 const period = (j: Job) => `${j.from} – ${j.to ?? t('about.present')}`;
@@ -116,7 +144,10 @@ const period = (j: Job) => `${j.from} – ${j.to ?? t('about.present')}`;
                             'border-base-300 rounded-xl border bg-base-100',
                             j.images!.length > 1
                               ? [
-                                  'absolute w-48 shadow-lg',
+                                  'absolute h-32 w-48 shadow-lg',
+                                  /* 사진은 꽉 채워 자르고, 다이어그램은 자르면
+                                     내용이 날아가므로 안에 맞춘다. */
+                                  img.src.endsWith('.svg') ? 'bg-base-100 object-contain p-1' : 'object-cover',
                                   n === 0 ? 'top-0 left-0 -rotate-6' : 'right-0 bottom-0 rotate-3',
                                 ]
                               : 'w-full',
@@ -159,18 +190,42 @@ const period = (j: Job) => `${j.from} – ${j.to ?? t('about.present')}`;
     </ul>
   </section>
 
-  <article class="prose prose-base mx-auto mt-12 max-w-3xl">
-    <ul>
+  <section class="mx-auto mt-16 max-w-3xl">
+    <h2 class="text-2xl font-bold">{t('about.links')}</h2>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2">
       {
         links.map((l) => (
-          <li>
-            <a href={l.href} rel="me noopener noreferrer" target="_blank">
-              {l.label}
-            </a>
-          </li>
+          <a
+            href={l.href}
+            rel="me noopener noreferrer"
+            target="_blank"
+            class="border-base-300 bg-base-100 hover:border-primary/60 group flex gap-4 rounded-xl border border-s-4 border-s-primary p-4 transition-colors"
+          >
+            <div class="min-w-0 flex-1">
+              <p class="text-xs opacity-50">{l.site}</p>
+              <p class="group-hover:text-primary mt-0.5 font-semibold transition-colors">{l.title}</p>
+              <p class="mt-1 text-sm opacity-70">{pickText(l.desc, locale)}</p>
+            </div>
+            {/* 썸네일 자리. 직접 그린 글리프라 상표가 아니다. */}
+            <div class="bg-base-200 text-base-content/40 grid size-14 shrink-0 place-items-center rounded-lg">
+              {l.glyph === 'code' ? (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="size-6">
+                  <path d="M9 18 3 12l6-6M15 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              ) : (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="size-6">
+                  <circle cx="12" cy="8" r="3.5" />
+                  <path d="M5 20a7 7 0 0 1 14 0" stroke-linecap="round" />
+                </svg>
+              )}
+            </div>
+          </a>
         ))
       }
-    </ul>
+    </div>
+  </section>
+
+  <article class="prose prose-base mx-auto mt-12 max-w-3xl">
 
     {/*
       라이선스 고지. 글 푸터마다 반복하지 않고 여기 한 번만 둔다 —

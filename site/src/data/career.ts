@@ -46,6 +46,16 @@ export const CAREER: Job[] = [
     },
     where: { ko: '서울', en: 'Seoul', ja: 'ソウル' },
     from: '2023.12',
+    images: [
+      {
+        src: '/images/about/aws-office.jpg',
+        alt: {
+          ko: 'AWS 로고가 걸린 사무실 벽 앞에 선 모습',
+          en: 'Standing in the office in front of the AWS logo wall',
+          ja: 'AWS ロゴのあるオフィスの壁の前',
+        },
+      },
+    ],
     work: [
       {
         heading: { ko: '기술 지원 — EKS SME · Q Developer SME', en: 'Support — EKS SME, Q Developer SME', ja: '技術支援 — EKS SME・Q Developer SME' },
@@ -84,6 +94,16 @@ export const CAREER: Job[] = [
     role: { ko: 'DevOps Engineer', en: 'DevOps Engineer', ja: 'DevOps Engineer' },
     where: { ko: '판교', en: 'Pangyo', ja: '板橋' },
     from: '2022.06',
+    images: [
+      {
+        src: '/images/about/hanwha-office.jpg',
+        alt: {
+          ko: '판교 한화 사옥 외관',
+          en: 'The Hanwha campus in Pangyo',
+          ja: '板橋のハンファ社屋',
+        },
+      },
+    ],
     to: '2023.11',
     work: [
       {
@@ -123,6 +143,14 @@ export const CAREER: Job[] = [
           ja: 'Spring Boot アプリケーションを Kubernetes の Service と Pod へ移した構成',
         },
       },
+      {
+        src: '/images/about/kuberix-kyoto.jpg',
+        alt: {
+          ko: '교토 九条烏丸 교차로의 표지판과 신호등',
+          en: 'Street sign and traffic lights at the Kujokarasuma crossing in Kyoto',
+          ja: '京都・九条烏丸交差点の標識と信号',
+        },
+      },
     ],
     work: [
       {
@@ -147,6 +175,16 @@ export const CAREER: Job[] = [
     role: { ko: 'Developer', en: 'Developer', ja: 'Developer' },
     where: { ko: '도쿄', en: 'Tokyo', ja: '東京' },
     from: '2020.01',
+    images: [
+      {
+        src: '/images/about/realworld-letter.jpg',
+        alt: {
+          ko: '입사 辞令(발령장)을 들고 있는 모습',
+          en: 'Holding the 辞令, the letter of appointment',
+          ja: '入社の辞令を手にしているところ',
+        },
+      },
+    ],
     to: '2021.10',
     work: [
       {
