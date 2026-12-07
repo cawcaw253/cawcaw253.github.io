@@ -1,4 +1,5 @@
-name: "Build and deploy"
+name: Build and deploy
+
 on:
   push:
     branches:
@@ -7,8 +8,9 @@ on:
       - .gitignore
       - README.md
       - LICENSE
-  
-  # Allows you to run this workflow manually from the Actions tab
+      - .claude/**
+
+  # 처음 돌릴 때와 배포만 다시 하고 싶을 때 쓴다.
   workflow_dispatch:
 
 permissions:
@@ -16,60 +18,68 @@ permissions:
   pages: write
   id-token: write
 
-# Allow one concurrent deployment
 concurrency:
-  group: "pages"
+  group: pages
   cancel-in-progress: true
+
+env:
+  # draw.io 데스크톱. tools/drawio/render.mjs 가 이 경로를 쓴다.
+  DRAWIO_VERSION: 32.8.0
+  DRAWIO_BIN: /usr/bin/drawio
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: astro-prototype
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
-        with:
-          fetch-depth: 0
-          # submodules: true
-          # If using the 'assets' git submodule from Chirpy Starter, uncomment above
-          # (See: https://github.com/cotes2020/chirpy-starter/tree/main/assets)
+        uses: actions/checkout@v7
 
       - name: Setup Pages
-        id: pages
-        uses: actions/configure-pages@v1
+        uses: actions/configure-pages@v6
 
-      - name: Setup Ruby
-        uses: ruby/setup-ruby@v1
+      - name: Setup Node
+        uses: actions/setup-node@v7
         with:
-          ruby-version: 3 # reads from a '.ruby-version' or '.tools-version' file if 'ruby-version' is omitted
-          bundler-cache: true
+          # Astro 7 은 node >= 22.23.4 를 하드 요구한다 (경고가 아니라 거부).
+          node-version-file: astro-prototype/.nvmrc
+          cache: npm
+          cache-dependency-path: astro-prototype/package-lock.json
 
-      - name: Update Configs
-        working-directory: .
-        run: sed -i 's/http:\/\/127.0.0.1:4000/https:\/\/blog.cawcaw253.com/' ./_config.yml
-
-      - name: Build site
-        run: bundle exec jekyll b -d "_site${{ steps.pages.outputs.base_path }}"
-        env:
-          JEKYLL_ENV: "production"
-
-      - name: Test site
+      # 다이어그램은 draw.io 데스크톱으로 빌드 때 SVG 로 굽는다. SVG 는
+      # 커밋하지 않는다 (아이콘을 data URI 로 박아 장당 ~200KB 라 히스토리가
+      # 금방 불어난다). 그래서 러너에 draw.io 를 깐다.
+      - name: Install draw.io
         run: |
-          bundle exec htmlproofer _site --disable-external --check-html --allow_hash_href
+          curl -fsSL -o /tmp/drawio.deb \
+            "https://github.com/jgraph/drawio-desktop/releases/download/v${DRAWIO_VERSION}/drawio-amd64-${DRAWIO_VERSION}.deb"
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends /tmp/drawio.deb xvfb
+          test -x "$DRAWIO_BIN"
+
+      - name: Install dependencies
+        run: npm ci
+
+      # draw.io 는 Electron 앱이라 헤드리스 러너에서는 가상 디스플레이가 필요하다.
+      - name: Build site
+        run: xvfb-run -a npm run build
 
       - name: Upload site artifact
-        uses: actions/upload-pages-artifact@v1
+        uses: actions/upload-pages-artifact@v5
         with:
-          path: "_site${{ steps.pages.outputs.base_path }}"
+          path: astro-prototype/dist
 
   deploy:
-    name: "Deploy site"
+    name: Deploy site
+    needs: build
+    runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v1
+        uses: actions/deploy-pages@v5

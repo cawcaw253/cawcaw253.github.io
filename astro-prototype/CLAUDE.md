@@ -1,8 +1,12 @@
-# astro-prototype
+# blog.cawcaw253.com (astro-prototype/)
 
-Jekyll + Chirpy 5.3.0 블로그를 Astro 7 로 옮기기 위한 프로토타입.
-요구사항 검증이 목적이다: 다국어(ko/en/ja), 외부 링크 통합, 다이어그램
-갤러리, 아키텍처 작도, 검색, 태그.
+Jekyll + Chirpy 5.3.0 에서 옮겨 온 Astro 7 블로그. 사이트 전체가 이
+디렉터리 안에 있다. 레포 루트에는 `images/`(기존 글 이미지), `.claude/`,
+배포 워크플로우만 남아 있다.
+
+디렉터리 이름이 아직 `astro-prototype` 인데 더는 프로토타입이 아니다.
+이름을 바꾸려면 `.github/workflows/pages-deploy.yml` 의 경로도 같이 고쳐야
+한다.
 
 ## 다이어그램 작업
 
@@ -39,6 +43,7 @@ npm 설치가 `EACCES` 로 실패하면 사용자 npm 캐시에 root 소유 파�
 
 ```bash
 npm run dev       # diagrams 렌더 + dev 서버 (4321). 검색은 동작하지 않음
+                  # 서버는 루프백만 바인딩한다. --host 를 붙이지 말 것
 npm run build     # diagrams -> astro build -> pagefind 색인
 npm run preview   # 검색까지 확인하려면 이것을 써야 한다
 ```
@@ -84,10 +89,24 @@ daisyUI 토큰으로 색을 잡아 두 테마 모두 안전하다. 같은 함정
 (0.11.x, pre-1.0) 다. remark/rehype 플러그인을 쓸 수 없고 `mdastPlugins` /
 `hastPlugins` 체계를 쓴다. 서드파티가 얕아서 두 플러그인을 직접 작성했다:
 
-- `src/plugins/satteri-wiki-image.mjs` — 이미지 경로 접두사 + Obsidian 임베드
+- `satteri-wiki-image.mjs` — 이미지 경로 접두사 + Obsidian 임베드
+- `satteri-diagram-theme.mjs` — 다이어그램 이미지를 라이트/다크 두 장으로
+- `satteri-kramdown-ial.mjs` — Chirpy 의 `{: ... }` 해석
 
-다이어그램용 마크다운 플러그인은 없다. draw.io 로 미리 구운 SVG 를 글에서
-이미지로 참조한다 (`/diagrams/posts/<name>.<locale>.svg`).
+마크다운 코드블록으로 다이어그램을 그릴 수는 없다. draw.io 로 미리 구운
+SVG 를 글에서 이미지로 참조한다 (`/diagrams/posts/<name>.<locale>.svg`).
+
+**Chirpy 문법**: 옮겨 온 글 13편에는 kramdown IAL 이 남아 있고
+`satteri-kramdown-ial.mjs` 가 렌더 타임에 처리한다. 원문을 고치지 않는
+쪽을 택했다(Obsidian 원문과 어긋나지 않게). 고칠 때 걸린 함정 셋:
+
+- `{: .prompt-* }` 줄은 `>` 가 없어도 blockquote 안 문단의 **lazy
+  continuation** 이라 text 노드 끝에 붙어 들어온다.
+- Astro 는 `smartypants` 를 기본으로 켜므로 IAL 안의 `"` 가 이미 `“ ”` 다.
+  곧은 따옴표만 받는 정규식을 쓰면 **style 이 조용히 사라진다**.
+- `data.hProperties.style` 은 Satteri 가 JSX 스타일 객체로 바르게 바꾸지만
+  **Astro 가 그 prop 을 버린다**. class 는 남고 style 만 사라진다. 그래서
+  style 이 걸린 이미지는 raw `<img>` HTML 로 교체한다.
 
 **이미지 경로**: 기존 블로그는 `img_path` 가 아니라 **`img_cdn`** 을 쓴다
 (`.../images/`). 따라서 접두사는 `/images` 이고 실제 파일은 레포 루트
@@ -99,9 +118,12 @@ daisyUI 토큰으로 색을 잡아 두 테마 모두 안전하다. 같은 함정
 
 ## 레포 주의사항
 
-이 레포는 GitHub Pages 공개 레포다. 루트의 `temp` 파일은 AWS 고객 케이스
-문의 내용이므로 **커밋하지 말 것**. 커밋 전에 `git diff --cached --name-only`
-로 포함 여부를 확인한다.
+이 레포는 GitHub Pages 공개 레포다. 루트 `/temp` 는 .gitignore 에 넣어
+두었다 (AWS 고객 케이스 메모를 거기 두던 자리다). 커밋 전에
+`git diff --cached --name-only` 로 staged 목록을 눈으로 확인한다.
 
-커밋 메시지는 commitlint conventional 규칙을 통과해야 한다
-(`.husky/commit-msg`). 훅을 우회하지 말 것.
+커밋 메시지는 `.commitlintrc.json` 의 conventional 규칙을 따른다. 단,
+**이 머신에서는 그 규칙을 검사하는 훅이 돌지 않는다** — `/etc/gitconfig` 의
+`core.hooksPath` 가 git-defender 를 가리켜서 `.husky/commit-msg` 가 실행되지
+않고, commitlint 도 설치돼 있지 않다. 형식은 직접 맞춰야 한다.
+`core.hooksPath` 는 보안 도구가 쓰는 설정이므로 건드리지 말 것.

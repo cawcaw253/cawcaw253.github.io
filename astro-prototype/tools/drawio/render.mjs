@@ -22,7 +22,15 @@ import { setIconTheme } from './build.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '..', '..'); // astro-prototype/
-const DRAWIO = '/Applications/draw.io.app/Contents/MacOS/draw.io';
+/**
+ * draw.io 데스크톱 실행 파일.
+ *
+ * macOS 에서 `brew install --cask drawio` 로 깔린 경로가 기본값이고,
+ * 리눅스(CI)에서는 `DRAWIO_BIN=/usr/bin/drawio` 처럼 환경변수로 준다.
+ * draw.io 는 Electron 앱이라 헤드리스 환경에서는 가상 디스플레이가 필요하다
+ * (CI 는 `xvfb-run` 으로 감싼다).
+ */
+const DRAWIO = process.env.DRAWIO_BIN || '/Applications/draw.io.app/Contents/MacOS/draw.io';
 const OUT = join(ROOT, 'public', 'diagrams');
 const MANIFEST = join(ROOT, 'src', 'generated', 'diagrams.json');
 const WORK = join(HERE, '.work');
@@ -63,7 +71,11 @@ function dimensions(file) {
 
 function main() {
   if (!existsSync(DRAWIO)) {
-    console.error(`  [drawio] draw.io 데스크톱이 없습니다: ${DRAWIO}\n            brew install --cask drawio`);
+    console.error(
+      `  [drawio] draw.io 데스크톱이 없습니다: ${DRAWIO}\n` +
+        `            macOS: brew install --cask drawio\n` +
+        `            그 외: DRAWIO_BIN 으로 실행 파일 경로를 지정하세요`
+    );
     process.exit(1);
   }
 

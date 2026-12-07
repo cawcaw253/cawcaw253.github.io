@@ -1,24 +1,19 @@
-# hidden files
+# --- 숨김 파일 ---
+# 전부 제외한 뒤 버전 관리할 것만 되살린다.
+# 이 규칙 때문에 새 dotfile 을 추가할 때는 아래에 negation 을 같이 넣어야 한다.
 .*
 !.git*
 !.editorconfig
-!.nojekyll
-!.travis.yml
-!.husky
 !.commitlintrc.json
-!.versionrc.json
 !.claude
 
-# bundler cache
-_site
-vendor
+# 로컬 전용 권한 설정. 점으로 시작하지 않으므로 위의 `.*` 로는 안 걸린다.
+.claude/settings.local.json
 
-# rubygem
-*.gem
-
-# npm dependencies
+# --- 의존성 / 빌드 산출물 ---
+# 하위 디렉터리별 규칙은 astro-prototype/.gitignore 에 있다.
 node_modules
-package-lock.json
 
-# custom
-Gemfile.lock
+# --- 작업용 ---
+# AWS 고객 케이스 메모 등 공개 레포에 올라가면 안 되는 임시 파일.
+/temp

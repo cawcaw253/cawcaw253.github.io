@@ -1,6 +1,8 @@
-# astro-prototype
+# blog.cawcaw253.com
 
-Jekyll + Chirpy 5.3.0 블로그를 Astro 7 로 옮기기 위한 프로토타입.
+Jekyll + Chirpy 5.3.0 에서 옮겨 온 Astro 7 블로그. 글 13편과 다이어그램
+문서가 모두 여기에 있다. 레포 루트에 남은 것은 `images/`(기존 글 이미지),
+`.claude/`(스킬), 배포 워크플로우뿐이다.
 
 ## 사전 준비
 
@@ -40,8 +42,9 @@ npx astro preview status / logs / stop
 | --- | --- |
 | `/` | 글 + 외부 링크 + 다이어그램이 한 피드에 섞인 타임라인 |
 | `/posts/kube-proxy/` | 본문 다이어그램, 이미지 경로 재작성, 기존 Chirpy URL 보존 |
-| `/en/posts/kube-proxy/` | 번역본 (배너 없음) |
-| `/ja/posts/kube-proxy/` | 번역 없음 -> 원문 + 폴백 배너, 스위처에서 ja 비활성 |
+| `/posts/kubernetes-basic/` | Chirpy IAL (`{: style=... .left}`) 로 나란히 놓은 이미지 두 장 |
+| `/posts/pets-vs-cattle/` | Chirpy 프롬프트 블록 (`{: .prompt-info }`) |
+| `/en/posts/kube-proxy/` | 번역 없음 -> 원문 + 폴백 배너, 스위처에서 en 비활성 |
 | `/diagrams/` | 갤러리 (썸네일 + 타이틀 + 날짜 + 장수) |
 | `/diagrams/eks-multi-az/` | 다이어그램 상세. 2장 + 캡션/설명 + 원본 열기 |
 | `/en/diagrams/eks-multi-az/` | 같은 다이어그램의 영문 라벨 버전 |
@@ -63,7 +66,9 @@ src/
 │  ├─ feed.ts                posts + externals + diagrams 병합, 태그 집계
 │  └─ paths.ts               [...lang] 정적 경로 생성
 ├─ plugins/
-│  └─ satteri-wiki-image.mjs Chirpy img_cdn 대체 + Obsidian 임베드
+│  ├─ satteri-diagram-theme.mjs  다이어그램 이미지를 라이트/다크 두 장으로
+│  ├─ satteri-kramdown-ial.mjs   Chirpy `{: ... }` 해석
+│  └─ satteri-wiki-image.mjs     Chirpy img_cdn 대체 + Obsidian 임베드
 ├─ pages/[...lang]/          ko 는 접두사 없음, en/ja 는 /en /ja
 └─ (렌더러는 tools/drawio/ 에 있다)
 ```
@@ -193,9 +198,28 @@ img_cdn: 'https://blog.cawcaw253.com/images/'
 레포 루트의 `images/posts/...` 에 있다. `satteri-wiki-image.mjs` 가 이
 접두사를 붙인다.
 
-프로토타입에서는 `public/images` 를 레포 루트 `images/` 로 심링크해
-두었다. Astro 가 빌드 때 실제 파일을 `dist/` 로 복사한다(확인됨).
-실제 이관 시에는 `images/` 를 그대로 옮기면 된다.
+`public/images` 는 레포 루트 `images/` 로 걸어 둔 심링크다. Astro 가 빌드
+때 실제 파일을 `dist/` 로 복사한다(확인됨).
+
+## Chirpy 문법
+
+옮겨 온 글에는 kramdown IAL 이 남아 있다. 본문을 고치지 않고
+`satteri-kramdown-ial.mjs` 가 렌더 타임에 해석한다.
+
+| 원문 | 결과 |
+| --- | --- |
+| `> 문장` + `{: .prompt-tip }` | `blockquote.prompt.prompt-tip` (색은 `global.css`) |
+| `![a](x.png){: style="max-width: 48%" .left}` | style/class 가 붙은 `<img>` |
+
+주의한 두 가지:
+
+- `{: .prompt-* }` 줄은 `>` 가 없어도 **blockquote 안 문단의 lazy
+  continuation** 이라 text 노드 끝에 붙어서 들어온다.
+- Astro 는 `smartypants` 를 기본으로 켜므로 IAL 의 `"` 가 이미 `“ ”` 로
+  바뀌어 있다. 곧은 따옴표만 받으면 style 이 **조용히 사라진다**.
+- `data.hProperties.style` 로 넘기면 Satteri 는 JSX 스타일 객체로 정확히
+  변환하지만 Astro 가 그 prop 을 렌더하지 않는다. 그래서 style 이 걸린
+  이미지는 raw `<img>` HTML 로 바꿔 끼운다.
 
 ## 검색 (Pagefind)
 
@@ -204,8 +228,21 @@ img_cdn: 'https://blog.cawcaw253.com/images/'
   전 페이지에 반복되는 문구가 결과를 오염시키는 것을 막는다.
 - `<html lang>` 을 보고 로케일별 색인(ko-kr / en / ja-jp)을 자동 선택한다.
 
+## 배포
+
+`release` 브랜치에 push 하면 `.github/workflows/pages-deploy.yml` 이
+GitHub Pages 로 올린다. 러너에 draw.io 데스크톱(.deb)과 xvfb 를 깔고
+`xvfb-run npm run build` 를 돌린다 — 생성된 SVG 는 커밋하지 않기 때문이다
+(아이콘을 data URI 로 박아 장당 ~200KB, 40장이면 5.7MB 이고 다이어그램을
+고칠 때마다 전부 다시 쓰인다).
+
+**이 워크플로우는 아직 CI 에서 실행해 본 적이 없다.** 처음에는
+`workflow_dispatch` 로 수동 실행해서 draw.io 단계를 확인할 것.
+
 ## 아직 안 넣은 것
 
-- Giscus 댓글, RSS, sitemap
+- RSS(`/feed.xml`), `robots.txt`, `sitemap.xml` — Chirpy 가 만들어 주던
+  것들이고 지금은 없다. `/feed.xml` 은 기존 구독자가 쓰던 URL 이다.
+- Giscus 댓글
 - 아카이브(연도별) 페이지
-- 기존 글 11편 포팅 (현재 3편만)
+- en/ja 번역 (기계 구조는 다 있고 번역문만 없다. 지금은 전부 ko 폴백)
