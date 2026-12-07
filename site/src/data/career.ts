@@ -24,6 +24,16 @@ export type Job = {
   to?: string;
   /** 타임라인 뷰의 핵심 작업. 묶음 제목 + 항목들 */
   work: { heading: I18n; items: I18n[] }[];
+  /**
+   * 설명 박스 반대편 칸에 들어가는 그림.
+   *
+   * 한 장이면 그대로, 두 장이면 서로 엇갈려 겹쳐 놓는다. 세 장 이상은
+   * 받지 않는다 — 칸이 300px 안쪽이라 더 넣으면 아무것도 안 보인다.
+   *
+   * `/diagrams/site/*.svg` 는 로케일별로 굽히므로 `{locale}` 자리표시자를
+   * 쓴다. 사진은 로케일이 없으니 경로를 그대로 적는다.
+   */
+  images?: { src: string; alt: I18n }[];
 };
 
 export const CAREER: Job[] = [
@@ -104,6 +114,16 @@ export const CAREER: Job[] = [
     where: { ko: '서울 강남', en: 'Gangnam, Seoul', ja: 'ソウル江南' },
     from: '2021.11',
     to: '2022.05',
+    images: [
+      {
+        src: '/diagrams/site/kuberix-k8s.{locale}.svg',
+        alt: {
+          ko: 'Spring Boot 애플리케이션을 Kubernetes Service 와 Pod 로 옮긴 구조',
+          en: 'Spring Boot applications moved onto Kubernetes Services and Pods',
+          ja: 'Spring Boot アプリケーションを Kubernetes の Service と Pod へ移した構成',
+        },
+      },
+    ],
     work: [
       {
         heading: { ko: '주요 작업', en: 'Main work', ja: '主な作業' },

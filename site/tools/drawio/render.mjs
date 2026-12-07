@@ -17,7 +17,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { DOCS, POST_FIGURES } from './figures.mjs';
+import { DOCS, POST_FIGURES, SITE_FIGURES } from './figures.mjs';
 import { setIconTheme } from './build.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -113,14 +113,23 @@ function main() {
       }
     }
 
-    // 글 본문용. 갤러리와 같은 변환을 타지만 매니페스트에는 넣지 않는다.
-    // 글에서 이미지 경로로 직접 참조하기 때문이다.
+    // 글 본문 / 소개 페이지용. 갤러리와 같은 변환을 타지만 매니페스트에는
+    // 넣지 않는다. 쓰는 쪽에서 이미지 경로로 직접 참조하기 때문이다.
     for (const [name, builder] of POST_FIGURES) {
       const xml = builder();
       for (const loc of LOCALES) {
         const stem = `posts__${name}__${loc}`;
         writeFileSync(join(dir, `${stem}.drawio`), fill(xml, loc));
         jobs.push({ slug: 'posts', figure: name, loc, stem, theme, localized: true, post: true });
+      }
+    }
+
+    for (const [name, builder] of SITE_FIGURES) {
+      const xml = builder();
+      for (const loc of LOCALES) {
+        const stem = `site__${name}__${loc}`;
+        writeFileSync(join(dir, `${stem}.drawio`), fill(xml, loc));
+        jobs.push({ slug: 'site', figure: name, loc, stem, theme, localized: true, post: true });
       }
     }
   }
