@@ -1,12 +1,13 @@
 ---
-title: ! '[AWS] DNS 변경을 이용한 다운타임 없는 인프라 마이그레이션'
-author: cawcaw253
+title: '[AWS] DNS 변경을 이용한 다운타임 없는 인프라 마이그레이션'
+description: 'DNS 전파 시간과 데이터 정합성을 고려해 다운타임 없이 프로덕션 인프라를 이전한 과정을 정리합니다.'
 date: 2022-11-20 20:13:00 +0900
-categories: [AWS]
-tags: [aws]
+categories:
+  - AWS
+tags:
+  - aws
 ---
 
----
 # 다운타임 없이 프로덕션 환경 마이그레이션
 
 ![Server Migration](posts/20221120/server-transfer.png)

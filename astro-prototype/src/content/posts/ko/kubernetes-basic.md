@@ -1,12 +1,15 @@
 ---
-title: ! '[Kubernetes Basic] 쿠버네티스란?'
-author: cawcaw253
+title: '[Kubernetes Basic] 쿠버네티스란?'
+description: '물리 서버에서 VM, 컨테이너로 이어진 배포 방식의 변화를 따라가며 쿠버네티스가 무엇을 해결하는지 정리합니다.'
 date: 2022-10-19 22:26:00 +0900
-categories: [Kubernetes]
-tags: [devops, kubernetes, basic]
+categories:
+  - Kubernetes
+tags:
+  - devops
+  - kubernetes
+  - basic
 ---
 
----
 # 쿠버네티스란 무엇인가
 
 > 쿠버네티스는 컨테이너화된 워크로드와 서비스를 관리하기 위한 이식성이 있고, 확장가능한 오픈소스 플랫폼입니다. 쿠버네티스는 선언적 구성과 자동화를 모두 용이하게 해줍니다. 쿠버네티스는 크고, 빠르게 성장하는 생태계를 가지고 있으며, 쿠버네티스 서비스, 기술 지원 및 도구는 어디서나 쉽게 이용할 수 있습니다.

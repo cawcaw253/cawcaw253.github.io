@@ -1,12 +1,15 @@
 ---
-title: ! 'Terraform vs Ansible 무엇을 사용할까?'
-author: cawcaw253
+title: 'Terraform vs Ansible 무엇을 사용할까?'
+description: '프로비저닝과 구성 관리라는 서로 다른 목적을 기준으로 Terraform 과 Ansible 의 역할을 구분합니다.'
 date: 2022-09-11 21:38:00 +0900
-categories: [DevOps, Infrastructure as code]
-tags: [devops, infrastructure as code]
+categories:
+  - DevOps
+  - Infrastructure as code
+tags:
+  - devops
+  - infrastructure as code
 ---
 
----
 # Terraform과 Ansible 무엇이 더 좋을까?
 
 베어메탈, 클라우드, VM 등의 다양한 환경에서 쿠버네티스 환경 구축을 자동화하는 방법을 고민하던 중, Terraform, Ansible 등 다양한 Iac가 눈에 들어와 조금씩 조사해 보게 되었습니다.

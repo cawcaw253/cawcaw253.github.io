@@ -1,12 +1,13 @@
 ---
-title: ! 'Git 브랜치 전략 (git workflow)'
-author: cawcaw253
+title: 'Git 브랜치 전략 (git workflow)'
+description: 'Git Flow, GitHub Flow, GitLab Flow 세 가지 브랜치 전략을 장단점 기준으로 비교합니다.'
 date: 2022-07-26 20:34:00 +0900
-categories: [Git]
-tags: [git]
+categories:
+  - Git
+tags:
+  - git
 ---
 
----
 # Git 브랜치 전략이란? (git workflow)
 
 ## 간단한 설명

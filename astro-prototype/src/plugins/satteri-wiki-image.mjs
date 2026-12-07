@@ -15,20 +15,27 @@
  */
 import { defineMdastPlugin } from 'satteri';
 
-const IMG_BASE = '/images';
+export const IMG_BASE = '/images';
 
 /** 외부 URL·루트 절대경로·data URI 는 건드리지 않는다. */
 function isBare(url) {
   return !!url && !/^([a-z]+:)?\/\//i.test(url) && !url.startsWith('/') && !url.startsWith('data:') && !url.startsWith('#');
 }
 
+/**
+ * 상대 경로 이미지에 `/images` 접두사를 붙인다. 그 외는 그대로 둔다.
+ * `satteri-kramdown-ial` 도 같은 규칙을 써야 하므로 밖으로 뺀다.
+ */
+export function resolveImageUrl(url) {
+  return isBare(url) ? `${IMG_BASE}/${url.replace(/^\.\//, '')}` : url;
+}
+
 export const satteriWikiImage = defineMdastPlugin({
   name: 'satteri-wiki-image',
 
   image(node, ctx) {
-    if (isBare(node.url)) {
-      ctx.setField(node, 'url', `${IMG_BASE}/${node.url.replace(/^\.\//, '')}`);
-    }
+    const url = resolveImageUrl(node.url);
+    if (url !== node.url) ctx.setField(node, 'url', url);
   },
 
   // Obsidian: ![[posts/foo/bar.png]] 또는 ![[bar.png|500]]
@@ -37,7 +44,7 @@ export const satteriWikiImage = defineMdastPlugin({
     if (!m) return;
 
     const [, rawPath, width] = m;
-    const url = isBare(rawPath) ? `${IMG_BASE}/${rawPath}` : rawPath;
+    const url = resolveImageUrl(rawPath);
     const alt = rawPath.split('/').pop().replace(/\.[^.]+$/, '');
 
     return {

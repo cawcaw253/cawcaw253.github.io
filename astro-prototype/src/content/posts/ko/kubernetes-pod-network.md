@@ -1,12 +1,15 @@
 ---
-title: ! '[Kubernetes Deep Dive] 쿠버네티스 네트워크'
-author: cawcaw253
+title: '[Kubernetes Deep Dive] 쿠버네티스 네트워크'
+description: 'Docker 브리지 네트워크부터 CNI 플러그인과 오버레이 네트워크까지, Pod 간 통신이 성립하는 과정을 따라갑니다.'
 date: 2022-08-11 21:55:00 +0900
-categories: [Kubernetes]
-tags: [kubernetes, network, deep-dive]
+categories:
+  - Kubernetes
+tags:
+  - kubernetes
+  - network
+  - deep-dive
 ---
 
----
 # 쿠버네티스 내부에서는 어떻게 통신이 이루어질까?
 
 쿠버네티스를 구축하고 운용하며 자연스럽게 파드를 띄우고 서비스를 생성하면 통신이 가능해진다라고만 인식을 하고 있었습니다. 그러다가 문득 어떻게 파드 간의 통신이 이루어지는지, 외부에서 접속했을 때는 어떻게 파드로 전달되는지 등에 대해서 궁금증이 생겼고 쿠버네티스의 파드 네트워킹에 대해서 공부를 해보았습니다. 이 글에서는 제가 공부하며 이해했던 내용들을 정리하고 설명해보도록 하려고 합니다.

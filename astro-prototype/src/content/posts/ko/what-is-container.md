@@ -1,12 +1,14 @@
 ---
-title: ! '컨테이너란 무엇인가'
-author: cawcaw253
+title: '컨테이너란 무엇인가'
+description: '컨테이너가 VM 과 무엇이 다른지, 리눅스 커널의 어떤 기능으로 격리가 만들어지는지 짚어 봅니다.'
 date: 2022-12-15 20:13:00 +0900
-categories: [Container, Docker]
-tags: [container]
+categories:
+  - Container
+  - Docker
+tags:
+  - container
 ---
 
----
 # 컨테이너? VM? 무엇이 다른걸까?
 
 근래 몇 년 사이에 컨테이너에 대한 관심이 급증하였습니다.

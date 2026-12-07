@@ -1,6 +1,6 @@
 ---
-title: "[Kubernetes Deep Dive] Lease"
-author: cawcaw253
+title: '[Kubernetes Deep Dive] Lease'
+description: 'Node Heartbeat 와 리더 선출에 쓰이는 Lease 오브젝트를, 노드 삭제·재등록 실습과 감사 로그로 확인합니다.'
 date: 2024-04-05 20:49:00 +0900
 categories:
   - Kubernetes
@@ -14,7 +14,7 @@ tags:
   - heartbeat
   - lease
 ---
----
+
 # 개요
 
 Kubelet의 로그를 보던 중 지속적으로 ControlPlane과 통신하며 Health Check를 하는 과정에 에러가 발생한 적이 있습니다.
@@ -204,17 +204,17 @@ ip-10-29-69-101.ap-northeast-2.compute.internal    ip-10-29-69-101.ap-northeast-
         "verb": "delete",
         "user": {
             "username": "kubernetes-admin",
-            "uid": "aws-iam-authenticator:0430********:AIDAQUA5FHPOFECTQ53HX",
+            "uid": "aws-iam-authenticator:0430********:AIDA*************53HX",
             "groups": ["system:masters", "system:authenticated"],
             "extra": {
                 "accessKeyId": ["AKIA************LOER"],
                 "arn": ["arn:aws:iam::0430********:user/terraform"],
                 "canonicalArn": ["arn:aws:iam::0430********:user/terraform"],
-                "principalId": ["AIDAQUA5FHPOFECTQ53HX"],
+                "principalId": ["AIDA*************53HX"],
                 "sessionName": [""]
             }
         },
-        "sourceIPs": ["221.154.70.216"],
+        "sourceIPs": ["221.154.**.**"],
         "userAgent": "kubectl/v1.29.2 (darwin/arm64) kubernetes/4b8e819",
         "objectRef": {
             "resource": "nodes",
@@ -336,13 +336,13 @@ fields @logStream, @timestamp, @message
     "verb": "get",
     "user": {
         "username": "system:node:ip-10-29-79-205.ap-northeast-2.compute.internal",
-        "uid": "aws-iam-authenticator:0430********:AROAQUA5FHPODRA52EIMH",
+        "uid": "aws-iam-authenticator:0430********:AROA*************EIMH",
         "groups": ["system:bootstrappers", "system:nodes", "system:authenticated"],
         "extra": {
             "accessKeyId": ["ASIA********EOHO"],
             "arn": ["arn:aws:sts::0430********:assumed-role/ToyBox-1-29-EKSNodeGroupRole/i-04ccfd26e5c668ef8"],
             "canonicalArn": ["arn:aws:iam::0430********:role/ToyBox-1-29-EKSNodeGroupRole"],
-            "principalId": ["AROAQUA5FHPODRA52EIMH"],
+            "principalId": ["AROA*************EIMH"],
             "sessionName": ["i-04ccfd26e5c668ef8"]
         }
     },
@@ -403,13 +403,13 @@ fields @logStream, @timestamp, @message
     "verb": "create",
     "user": {
         "username": "system:node:ip-10-29-79-205.ap-northeast-2.compute.internal",
-        "uid": "aws-iam-authenticator:0430********:AROAQUA5FHPODRA52EIMH",
+        "uid": "aws-iam-authenticator:0430********:AROA*************EIMH",
         "groups": ["system:bootstrappers", "system:nodes", "system:authenticated"],
         "extra": {
             "accessKeyId": ["ASIA************G2HA"],
             "arn": ["arn:aws:sts::0430********:assumed-role/ToyBox-1-29-EKSNodeGroupRole/i-04ccfd26e5c668ef8"],
             "canonicalArn": ["arn:aws:iam::0430********:role/ToyBox-1-29-EKSNodeGroupRole"],
-            "principalId": ["AROAQUA5FHPODRA52EIMH"],
+            "principalId": ["AROA*************EIMH"],
             "sessionName": ["i-04ccfd26e5c668ef8"]
         }
     },
@@ -478,13 +478,13 @@ fields @logStream, @timestamp, @message
     "verb": "update",
     "user": {
         "username": "system:node:ip-10-29-79-205.ap-northeast-2.compute.internal",
-        "uid": "aws-iam-authenticator:0430********:AROAQUA5FHPODRA52EIMH",
+        "uid": "aws-iam-authenticator:0430********:AROA*************EIMH",
         "groups": ["system:bootstrappers", "system:nodes", "system:authenticated"],
         "extra": {
             "accessKeyId": ["ASIA************CTFF"],
             "arn": ["arn:aws:sts::0430********:assumed-role/ToyBox-1-29-EKSNodeGroupRole/i-04ccfd26e5c668ef8"],
             "canonicalArn": ["arn:aws:iam::0430********:role/ToyBox-1-29-EKSNodeGroupRole"],
-            "principalId": ["AROAQUA5FHPODRA52EIMH"],
+            "principalId": ["AROA*************EIMH"],
             "sessionName": ["i-04ccfd26e5c668ef8"]
         }
     },
@@ -560,13 +560,13 @@ fields @logStream, @timestamp, @message
     "verb": "create",
     "user": {
         "username": "system:node:ip-10-29-79-205.ap-northeast-2.compute.internal",
-        "uid": "aws-iam-authenticator:0430********:AROAQUA5FHPODRA52EIMH",
+        "uid": "aws-iam-authenticator:0430********:AROA*************EIMH",
         "groups": ["system:bootstrappers", "system:nodes", "system:authenticated"],
         "extra": {
-            "accessKeyId": ["ASIAQUA5FHPOAOCMOFGI"],
+            "accessKeyId": ["ASIA************OFGI"],
             "arn": ["arn:aws:sts::0430********:assumed-role/ToyBox-1-29-EKSNodeGroupRole/i-04ccfd26e5c668ef8"],
             "canonicalArn": ["arn:aws:iam::0430********:role/ToyBox-1-29-EKSNodeGroupRole"],
-            "principalId": ["AROAQUA5FHPODRA52EIMH"],
+            "principalId": ["AROA*************EIMH"],
             "sessionName": ["i-04ccfd26e5c668ef8"]
         }
     },
@@ -633,4 +633,3 @@ fields @logStream, @timestamp, @message
 - [Kubernetes Reference - Lease](https://kubernetes.io/docs/reference/kubernetes-api/cluster-resources/lease-v1/)
 - [Kubernetes - GitHub](https://github.com/kubernetes/kubernetes)
 - [Replica 레벨의 리더 선출 예시](https://www.pulumi.com/ai/answers/sztyN56FbxgbsaWRehCrZk/implementing-high-availability-financial-systems-on-kubernetes)
-

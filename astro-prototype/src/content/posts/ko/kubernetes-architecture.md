@@ -1,12 +1,15 @@
 ---
-title: ! '[Kubernetes Basic] 쿠버네티스의 아키텍처'
-author: cawcaw253
+title: '[Kubernetes Basic] 쿠버네티스의 아키텍처'
+description: 'etcd, kube-apiserver, 스케줄러, 컨트롤러 매니저, kubelet, 컨테이너 런타임이 각각 무엇을 하는지 살펴봅니다.'
 date: 2022-10-20 21:24:00 +0900
-categories: [Kubernetes]
-tags: [devops, kubernetes, basic]
+categories:
+  - Kubernetes
+tags:
+  - devops
+  - kubernetes
+  - basic
 ---
 
----
 # 쿠버네티스는 어떻게 구성되어 있나
 
 우리가 어떠한 툴이나 프레임워크를 사용하고자 할 때, 사용할 툴이나 프레임워크의 구조나 원리를 잘 파악하고 있으면 생산성 및 트러블슈팅 등에 크게 도움이 될 수 있습니다.

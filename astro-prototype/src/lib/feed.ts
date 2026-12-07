@@ -48,6 +48,17 @@ export type FeedItem =
       figureCount: number;
     };
 
+/**
+ * 외부 링크는 전 페이지가 읽는데 항목 수가 적어 매번 다시 읽을 이유가 없다.
+ * 비어 있을 때 Astro 가 getCollection 호출마다 경고를 찍기도 해서
+ * (지금은 항목이 없다) 한 번만 읽는다.
+ */
+let externalsOnce: Promise<CollectionEntry<'externals'>[]> | undefined;
+function getExternals() {
+  externalsOnce ??= getCollection('externals');
+  return externalsOnce;
+}
+
 /** posts 컬렉션 id 는 "<locale>/<slug>" 형태다. */
 function splitId(id: string): { locale: Locale; slug: string } {
   const [locale, ...rest] = id.split('/');
@@ -119,7 +130,7 @@ export async function getDiagramItems(locale: Locale): Promise<FeedItem[]> {
 /** 글 + 외부 링크 타임라인. 다이어그램은 별도 탭이므로 기본적으로 제외한다. */
 export async function getFeed(locale: Locale, opts: { includeDiagrams?: boolean } = {}): Promise<FeedItem[]> {
   const posts = await getPostsByLocale(locale);
-  const externals = await getCollection('externals');
+  const externals = await getExternals();
 
   const postItems: FeedItem[] = posts.map(({ slug, entry, isFallback }) => ({
     kind: 'post',

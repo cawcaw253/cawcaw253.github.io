@@ -64,6 +64,86 @@ body {
   color: var(--color-primary-content);
 }
 
+/* ---- Chirpy 에서 옮겨 온 문법 ----
+
+   `satteri-kramdown-ial` 플러그인이 class 를 달아 준다. 아래는 그 색과
+   레이아웃만 담당한다. */
+
+/* typography 플러그인은 blockquote 를 인용문으로 보고 이탤릭 + 따옴표를
+   자동으로 붙인다. 옮겨 온 글의 blockquote 는 대부분 인용이 아니라 보충
+   설명이고(Chirpy 도 그렇게 스타일했다), 한국어 이탤릭은 여러 문단이
+   이어지면 읽기 어렵다. 그래서 둘 다 끈다. */
+.prose blockquote {
+  @apply not-italic font-normal;
+
+  quotes: none;
+}
+.prose blockquote p::before,
+.prose blockquote p::after {
+  content: none;
+}
+
+/* `{: .prompt-tip }` 등. Chirpy 의 프롬프트 블록을 대신한다.
+   색은 daisyUI 토큰이라 두 테마 모두 자동으로 맞는다. */
+.prose blockquote.prompt {
+  border-inline-start-width: 4px;
+  border-radius: 0 0.375rem 0.375rem 0;
+  padding: 0.75rem 1rem;
+  background-color: color-mix(in oklab, var(--prompt-color) 12%, transparent);
+  border-inline-start-color: var(--prompt-color);
+}
+.prose blockquote.prompt > :first-child {
+  margin-top: 0;
+}
+.prose blockquote.prompt > :last-child {
+  margin-bottom: 0;
+}
+
+.prompt-tip {
+  --prompt-color: var(--color-success);
+}
+.prompt-info {
+  --prompt-color: var(--color-info);
+}
+.prompt-warning {
+  --prompt-color: var(--color-warning);
+}
+.prompt-danger {
+  --prompt-color: var(--color-error);
+}
+
+/* `![x](y){: style="max-width: 48%" .left}` 의 class 들.
+   Chirpy 는 본문 이미지를 가운데 두고 `.left`/`.right`/`.normal` 로 두 장을
+   나란히 놓게 했다. 좁은 화면에서는 나란히 두면 못 읽으므로 띄운다. */
+.prose :where(img):not(.diagram-light, .diagram-dark, .left, .right, .normal) {
+  margin-inline: auto;
+}
+.prose img.normal {
+  display: inline-block;
+  vertical-align: top;
+  margin-block: 0.5rem;
+}
+.prose img.shadow {
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.18);
+  border-radius: 0.375rem;
+}
+
+@media (width >= 48rem) {
+  .prose img.left {
+    float: left;
+    margin: 0.5rem 1rem 0.5rem 0;
+  }
+  .prose img.right {
+    float: right;
+    margin: 0.5rem 0 0.5rem 1rem;
+  }
+}
+
+/* 떠 있는 이미지가 다음 섹션으로 흘러넘치지 않게 한다. */
+.prose :where(h1, h2, h3, h4, hr) {
+  clear: both;
+}
+
 /* ---- 다이어그램 ---- */
 
 /* 다이어그램을 올려 두는 판. 다크모드에서는 흰 판을 깔지 않는다 —

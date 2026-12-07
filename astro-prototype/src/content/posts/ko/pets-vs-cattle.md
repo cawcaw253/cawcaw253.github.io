@@ -1,12 +1,15 @@
 ---
-title: ! 'DevOps 콘셉트: Pets vs Cattle'
-author: cawcaw253
+title: 'DevOps 콘셉트: Pets vs Cattle'
+description: 'Mutable / Immutable 인프라를 Pets vs Cattle 비유로 설명하고, 왜 후자가 표준이 되었는지 정리합니다.'
 date: 2022-08-15 18:23:00 +0900
-categories: [DevOps, Infrastructure]
-tags: [devops, infrastructure]
+categories:
+  - DevOps
+  - Infrastructure
+tags:
+  - devops
+  - infrastructure
 ---
 
----
 # Pets vs Cattle 이란?
 
 클라우드 컴퓨팅이 발전함에 따라, 비즈니스는 그들의 어플리케이션과 고가용성, 빠른 응답시간을 가진 경쟁력있는 서비스를 원하게 되었습니다.
@@ -29,6 +32,7 @@ Pets(애완동물)는 없어져서는 안되는 서버로 문제가 발생하면
 {: .prompt-info }
 
 ---
+
 # Mutable vs Immutable Infrastructure
 
 온프레미스 데이터 센터와 클라우드 서버는 우리가 어떻게 서버를 취급하는가에 있어서 큰 차이가 존재합니다.

@@ -1,6 +1,6 @@
 ---
-title: "[Kubernetes Deep Dive] CSI Driver - Part 1"
-author: cawcaw253
+title: '[Kubernetes Deep Dive] CSI Driver - Part 1'
+description: 'CSI Driver 의 컨트롤러·노드 컴포넌트 구성을 정리하고, 실제로 겪은 볼륨 마운트 이슈를 추적합니다.'
 date: 2024-03-22 17:55:00 +0900
 categories:
   - Kubernetes
@@ -14,7 +14,7 @@ tags:
   - csi
   - csi-driver
 ---
----
+
 # 개요
 
 Kubernetes 클러스터를 생성하고 Helm 차트를 통해 다양한 애플리케이션을 설정하다 보면 볼륨에 대한 설정이 항상 등장합니다.
