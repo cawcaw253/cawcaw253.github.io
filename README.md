@@ -10,19 +10,16 @@
 ## 구조
 
 ```
-astro-prototype/      사이트 전체 (글, 다이어그램, 템플릿, 렌더러)
-images/               기존 글의 이미지. astro-prototype/public/images 가 심링크로 가리킨다
-.claude/skills/       프로젝트 스킬 (commit, drawio-diagram)
-.github/workflows/    release 브랜치 push -> GitHub Pages 배포
+site/                사이트 전체 (글, 다이어그램, 템플릿, 렌더러)
+images/              기존 글의 이미지. site/public/images 가 심링크로 가리킨다
+.claude/skills/      프로젝트 스킬 (commit, drawio-diagram)
+.github/workflows/   release 브랜치 push -> GitHub Pages 배포
 ```
-
-디렉터리 이름이 아직 `astro-prototype` 인데 더는 프로토타입이 아니다.
-바꾸려면 워크플로우의 경로도 같이 고쳐야 한다.
 
 ## 새 PC 에서 시작하기
 
 ```bash
-git clone <this repo> && cd cawcaw253.github.io/astro-prototype
+git clone <this repo> && cd cawcaw253.github.io/site
 
 nvm install && nvm use        # .nvmrc = 22.23.5
                               # Astro 7 은 node >= 22.23.4 를 하드 요구한다
@@ -37,7 +34,7 @@ npm run dev                   # http://localhost:4321
 `npm install` 이 `EACCES` 로 실패하면 npm 캐시에 root 소유 파일이 섞인
 것이다. `sudo chown -R $(whoami) ~/.npm` 으로 고친다.
 
-자세한 내용은 [`astro-prototype/README.md`](astro-prototype/README.md) 에 있다.
+자세한 내용은 [`site/README.md`](site/README.md) 에 있다.
 
 ## 브랜치
 

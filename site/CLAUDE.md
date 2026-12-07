@@ -1,12 +1,8 @@
-# blog.cawcaw253.com (astro-prototype/)
+# blog.cawcaw253.com (site/)
 
 Jekyll + Chirpy 5.3.0 에서 옮겨 온 Astro 7 블로그. 사이트 전체가 이
 디렉터리 안에 있다. 레포 루트에는 `images/`(기존 글 이미지), `.claude/`,
 배포 워크플로우만 남아 있다.
-
-디렉터리 이름이 아직 `astro-prototype` 인데 더는 프로토타입이 아니다.
-이름을 바꾸려면 `.github/workflows/pages-deploy.yml` 의 경로도 같이 고쳐야
-한다.
 
 ## 다이어그램 작업
 

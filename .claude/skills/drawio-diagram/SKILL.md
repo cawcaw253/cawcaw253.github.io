@@ -1,6 +1,6 @@
 ---
 name: drawio-diagram
-description: Create or edit architecture diagrams in this blog (astro-prototype). All diagrams are draw.io, generated from code in tools/drawio/ and baked to SVG at build time. Use when adding or changing a gallery diagram under src/content/diagrams/, adding a diagram to a post body, picking icons, separating overlapping or crossing edges, or debugging draw.io output that looks wrong — labels crossing container borders, edges overlapping, lines routed through the wrong container, or icons rendering in the wrong style.
+description: Create or edit architecture diagrams in this blog (site). All diagrams are draw.io, generated from code in tools/drawio/ and baked to SVG at build time. Use when adding or changing a gallery diagram under src/content/diagrams/, adding a diagram to a post body, picking icons, separating overlapping or crossing edges, or debugging draw.io output that looks wrong — labels crossing container borders, edges overlapping, lines routed through the wrong container, or icons rendering in the wrong style.
 ---
 
 # draw.io diagrams in this blog
@@ -9,7 +9,7 @@ Every diagram in this project is draw.io. The markdown pipeline has no diagram
 code-block plugin, so a diagram can never be written inline — it is always generated
 to SVG first and referenced as an image.
 
-Project root for all paths: `astro-prototype/`.
+Project root for all paths: `site/`.
 
 Every rule here came from measuring real output. Follow them as defaults; deviate
 only with a measurement that says otherwise.
@@ -220,7 +220,7 @@ pay the startup cost 20 times.
 ## After any diagram change
 
 ```bash
-cd astro-prototype
+cd site
 nvm use                 # Astro 7 hard-requires node >=22.23.4
 npm run build           # diagrams -> astro build -> pagefind
 ```

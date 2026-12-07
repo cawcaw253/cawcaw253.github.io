@@ -11,7 +11,7 @@
 .claude/settings.local.json
 
 # --- 의존성 / 빌드 산출물 ---
-# 하위 디렉터리별 규칙은 astro-prototype/.gitignore 에 있다.
+# 하위 디렉터리별 규칙은 site/.gitignore 에 있다.
 node_modules
 
 # --- 작업용 ---

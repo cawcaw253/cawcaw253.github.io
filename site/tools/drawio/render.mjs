@@ -21,7 +21,7 @@ import { DOCS, POST_FIGURES } from './figures.mjs';
 import { setIconTheme } from './build.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const ROOT = resolve(HERE, '..', '..'); // astro-prototype/
+const ROOT = resolve(HERE, '..', '..'); // site/
 /**
  * draw.io 데스크톱 실행 파일.
  *

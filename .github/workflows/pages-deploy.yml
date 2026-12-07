@@ -32,7 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: astro-prototype
+        working-directory: site
 
     steps:
       - name: Checkout
@@ -45,9 +45,9 @@ jobs:
         uses: actions/setup-node@v7
         with:
           # Astro 7 은 node >= 22.23.4 를 하드 요구한다 (경고가 아니라 거부).
-          node-version-file: astro-prototype/.nvmrc
+          node-version-file: site/.nvmrc
           cache: npm
-          cache-dependency-path: astro-prototype/package-lock.json
+          cache-dependency-path: site/package-lock.json
 
       # 다이어그램은 draw.io 데스크톱으로 빌드 때 SVG 로 굽는다. SVG 는
       # 커밋하지 않는다 (아이콘을 data URI 로 박아 장당 ~200KB 라 히스토리가
@@ -70,7 +70,7 @@ jobs:
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          path: astro-prototype/dist
+          path: site/dist
 
   deploy:
     name: Deploy site

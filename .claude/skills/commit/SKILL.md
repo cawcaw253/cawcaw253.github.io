@@ -90,7 +90,7 @@ Updated figures.mjs, build.mjs and render.mjs. Also fixed some things.
 
 3. Do not commit `.env`, credentials, `.claude/settings.local.json`, or anything
    under a path that looks like a secret store.
-4. Generated diagram output (`astro-prototype/public/diagrams/`,
+4. Generated diagram output (`site/public/diagrams/`,
    `src/generated/`) is deliberately ignored — CI regenerates it with draw.io.
    Do not add it, even with `-f`.
 5. If the working tree mixes unrelated changes, stage and commit them separately
