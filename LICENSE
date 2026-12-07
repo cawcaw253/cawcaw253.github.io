@@ -1,6 +1,15 @@
-The MIT License (MIT)
+This repository holds two kinds of work under two different licenses.
 
-Copyright (c) 2019 Cotes Chung
+
+## Site code — MIT
+
+Everything that builds the site: Astro templates and components, styles,
+markdown plugins, the draw.io diagram renderer under `site/tools/`, and the
+build and deploy configuration.
+
+MIT License
+
+Copyright (c) 2022-2026 HoSeong Lee
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +28,33 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+
+## Posts and diagrams — CC BY 4.0
+
+The writing and the figures: `site/src/content/`, the diagram definitions in
+`site/tools/drawio/figures.mjs`, and the images in `images/`.
+
+Copyright (c) 2022-2026 HoSeong Lee, licensed under a Creative Commons
+Attribution 4.0 International License (CC BY 4.0).
+
+    https://creativecommons.org/licenses/by/4.0/
+
+You may share and adapt this material for any purpose, including commercially,
+as long as you give appropriate credit and indicate if changes were made.
+
+This is the same license the posts were published under on the previous
+Jekyll site, so nothing changes for anyone who already reused them.
+
+
+## Third-party material
+
+Some figures inside posts are screenshots or redrawings from the sources
+credited in each post's Reference section; those remain under their own
+licenses. The vendor icons under `site/tools/drawio/icons/` are the
+trademarks of their respective owners and are covered by those owners' brand
+guidelines, not by the licenses above — see the README in that directory for
+per-file provenance.
+
+This site was built on the Jekyll theme Chirpy (MIT, Copyright (c) 2019 Cotes
+Chung) until December 2026. No Chirpy code remains in this repository.

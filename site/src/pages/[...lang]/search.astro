@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { localeStaticPaths } from '../../lib/paths';
+import { useTranslations, type Locale } from '../../i18n/ui';
+
+export const getStaticPaths = localeStaticPaths;
+
+const { locale } = Astro.props as { locale: Locale };
+const t = useTranslations(locale);
+---
+
+<BaseLayout locale={locale} path="/search" title={`${t('search.title')} · cawcaw253`} noIndex>
+  <h1 class="mb-6 text-3xl font-bold tracking-tight">{t('search.title')}</h1>
+
+  {/*
+    Pagefind 는 빌드된 dist 를 훑어 색인을 만들므로 /pagefind/* 는
+    `npm run build` 이후에만 존재한다. dev 서버에서는 안내만 보여 준다.
+    Pagefind 는 <html lang> 을 보고 해당 언어 색인을 고른다.
+  */}
+  <div id="search" data-locale={locale}></div>
+
+  <div id="search-unavailable" class="alert alert-info alert-soft hidden text-sm">
+    <span>{t('search.devNotice')}</span>
+  </div>
+</BaseLayout>
+
+<script>
+  const mount = document.getElementById('search');
+  const fallback = document.getElementById('search-unavailable');
+
+  async function init() {
+    try {
+      // 빌드 산출물에만 존재하는 경로. 없으면 catch 로 떨어진다.
+      const [{ PagefindUI }] = await Promise.all([
+        import(/* @vite-ignore */ '/pagefind/pagefind-ui.js'),
+        new Promise((resolve, reject) => {
+          const link = document.createElement('link');
+          link.rel = 'stylesheet';
+          link.href = '/pagefind/pagefind-ui.css';
+          link.onload = resolve;
+          link.onerror = reject;
+          document.head.appendChild(link);
+        }),
+      ]);
+
+      new PagefindUI({
+        element: '#search',
+        showSubResults: true,
+        showImages: false,
+        resetStyles: false,
+        translations: { placeholder: mount?.dataset.placeholder },
+      });
+    } catch {
+      mount?.classList.add('hidden');
+      fallback?.classList.remove('hidden');
+    }
+  }
+
+  init();
+</script>

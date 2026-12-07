@@ -1,0 +1,42 @@
+---
+import { LOCALES, LOCALE_NAMES, localePath, useTranslations, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  /** 로케일 접두사를 뺀 현재 경로. 예: '/posts/kube-proxy' */
+  path: string;
+  /** 번역이 존재하는 로케일. 생략하면 전부 이동 가능으로 본다. */
+  available?: Locale[];
+}
+
+const { locale, path, available } = Astro.props;
+const t = useTranslations(locale);
+const canGo = (l: Locale) => !available || available.includes(l);
+---
+
+{/* daisyUI dropdown 은 focus 기반 CSS 전용이다. JS 가 필요 없다. */}
+<div class="dropdown dropdown-end">
+  <div tabindex="0" role="button" class="btn btn-ghost btn-sm gap-1" aria-label={t('lang.label')}>
+    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <circle cx="12" cy="12" r="9"></circle>
+      <path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"></path>
+    </svg>
+    <span class="hidden sm:inline">{LOCALE_NAMES[locale]}</span>
+  </div>
+
+  <ul tabindex="0" class="dropdown-content menu menu-sm z-20 mt-1 w-36 rounded-box bg-base-100 p-2 shadow-lg">
+    {
+      LOCALES.map((l) => (
+        <li class={canGo(l) ? undefined : 'menu-disabled'}>
+          {canGo(l) ? (
+            <a href={localePath(l, path)} hreflang={l} class={l === locale ? 'menu-active' : undefined}>
+              {LOCALE_NAMES[l]}
+            </a>
+          ) : (
+            <span title={t('lang.unavailable')}>{LOCALE_NAMES[l]}</span>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+</div>

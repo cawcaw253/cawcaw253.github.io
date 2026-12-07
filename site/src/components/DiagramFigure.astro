@@ -1,0 +1,51 @@
+---
+import type { RenderedFigure } from '../lib/feed';
+import DiagramImage from './DiagramImage.astro';
+import { useTranslations, type Locale } from '../i18n/ui';
+
+interface Props {
+  rendered: RenderedFigure;
+  caption?: string;
+  note?: string;
+  index: number;
+  locale: Locale;
+}
+
+const { rendered, caption, note, index, locale } = Astro.props;
+const t = useTranslations(locale);
+---
+
+{/*
+  높이를 제한하는 이유: 세로로 긴 다이어그램을 자연 크기로 두면 한 장이
+  화면을 다 먹는다. max-height 를 걸고 object-contain 으로 비율을 유지한다.
+  원본 크기가 필요하면 아래 링크로 SVG 를 직접 연다.
+*/}
+<figure class="scroll-mt-20" id={`figure-${index + 1}`}>
+  <div class="diagram-bleed diagram-surface flex items-center justify-center overflow-x-auto rounded-xl border border-base-300 p-4">
+    <DiagramImage
+      src={rendered.src}
+      darkSrc={rendered.darkSrc}
+      alt={caption ?? ''}
+      width={rendered.width}
+      height={rendered.height}
+      eager={index === 0}
+      class="h-auto w-auto max-w-full object-contain"
+    />
+  </div>
+
+  <figcaption class="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+    <span class="font-mono text-xs opacity-50">{String(index + 1).padStart(2, '0')}</span>
+    {caption && <span class="text-sm font-semibold">{caption}</span>}
+    <a
+      href={rendered.src}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="link link-hover ml-auto text-xs opacity-60"
+    >
+      {t('diagrams.openOriginal')} &#8599;
+      <span class="font-mono">({rendered.width}&times;{rendered.height})</span>
+    </a>
+  </figcaption>
+
+  {note && <p class="mt-1.5 text-sm leading-relaxed opacity-70">{note}</p>}
+</figure>

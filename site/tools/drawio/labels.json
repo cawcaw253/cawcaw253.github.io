@@ -1,0 +1,50 @@
+{
+  "ko": {
+    "client": "클라이언트",
+    "workerNode": "워커 노드",
+    "kubeProxy": "kube-proxy",
+    "iptables": "iptables / IPVS 룰",
+    "apiserver": "kube-apiserver",
+    "syncRules": "룰 동기화",
+    "watchEp": "Service/Endpoint watch",
+    "clusterIp": "ClusterIP",
+    "appPod": "애플리케이션 Pod",
+    "kubeDns": "kube-dns Service",
+    "coredns": "CoreDNS Pod",
+    "upstream": "업스트림 DNS",
+    "nsQuery": "nameserver 질의",
+    "externalDomain": "외부 도메인"
+  },
+  "en": {
+    "client": "Client",
+    "workerNode": "Worker Node",
+    "kubeProxy": "kube-proxy",
+    "iptables": "iptables / IPVS rules",
+    "apiserver": "kube-apiserver",
+    "syncRules": "sync rules",
+    "watchEp": "watch Service/Endpoint",
+    "clusterIp": "ClusterIP",
+    "appPod": "Application Pod",
+    "kubeDns": "kube-dns Service",
+    "coredns": "CoreDNS Pod",
+    "upstream": "Upstream DNS",
+    "nsQuery": "nameserver query",
+    "externalDomain": "external domain"
+  },
+  "ja": {
+    "client": "クライアント",
+    "workerNode": "ワーカーノード",
+    "kubeProxy": "kube-proxy",
+    "iptables": "iptables / IPVS ルール",
+    "apiserver": "kube-apiserver",
+    "syncRules": "ルール同期",
+    "watchEp": "Service/Endpoint 監視",
+    "clusterIp": "ClusterIP",
+    "appPod": "アプリケーション Pod",
+    "kubeDns": "kube-dns Service",
+    "coredns": "CoreDNS Pod",
+    "upstream": "アップストリーム DNS",
+    "nsQuery": "nameserver 問い合わせ",
+    "externalDomain": "外部ドメイン"
+  }
+}

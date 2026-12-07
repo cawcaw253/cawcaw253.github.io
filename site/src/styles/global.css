@@ -1,0 +1,217 @@
+@import 'tailwindcss';
+
+@plugin '@tailwindcss/typography';
+
+/* 다크모드는 daisyUI 의 data-theme 으로 처리한다. .dark 클래스 토글 불필요. */
+@plugin 'daisyui' {
+  themes:
+    light --default,
+    dark --prefersdark;
+}
+
+@theme {
+  --font-sans:
+    'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Noto Sans JP', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  /* 한국어/일본어 혼용 시 어절 단위로 끊어 읽기 품질을 올린다. */
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* 본문은 prose 가 처리한다. 아래는 CJK 보정과 다이어그램 처리만 남긴 것. */
+.prose :where(h1, h2, h3, h4) {
+  word-break: keep-all;
+}
+
+/* ---- 태그 칩 ----
+
+   daisyUI 의 badge-outline 과 색 모디파이어를 겹치면 안 된다.
+   `.badge` 는 background-color 를 --badge-bg 로, `.badge-outline` 은 color 를
+   --badge-color 로 묶는다. 그래서 hover:badge-* 를 붙이면 --badge-color 만
+   바뀌어 **글자색은 어두워지고 배경은 투명하게 남아** 다크모드에서 읽을 수
+   없게 된다. Tailwind 유틸리티(hover:bg-primary 등)는 레이어 순서상 `.badge`
+   를 이기지 못한다.
+
+   그래서 outline 효과를 직접 구현한다. `.tag-chip:hover` 는 클래스+의사
+   클래스라 명시도 (0,2,0) 으로 `.badge`(0,1,0)를 순서와 무관하게 이긴다.
+   색은 daisyUI 토큰을 쓰므로 두 테마 모두 자동으로 맞는다. */
+.tag-chip {
+  @apply badge badge-sm font-mono transition-colors;
+
+  background-color: transparent;
+  border-color: color-mix(in oklab, var(--color-base-content) 28%, transparent);
+  color: var(--color-base-content);
+}
+
+.tag-chip:hover {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-primary-content);
+}
+
+/* 현재 보고 있는 태그 */
+.tag-chip-active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-primary-content);
+}
+
+/* ---- Chirpy 에서 옮겨 온 문법 ----
+
+   `satteri-kramdown-ial` 플러그인이 class 를 달아 준다. 아래는 그 색과
+   레이아웃만 담당한다. */
+
+/* typography 플러그인은 blockquote 를 인용문으로 보고 이탤릭 + 따옴표를
+   자동으로 붙인다. 옮겨 온 글의 blockquote 는 대부분 인용이 아니라 보충
+   설명이고(Chirpy 도 그렇게 스타일했다), 한국어 이탤릭은 여러 문단이
+   이어지면 읽기 어렵다. 그래서 둘 다 끈다. */
+.prose blockquote {
+  @apply not-italic font-normal;
+
+  quotes: none;
+}
+.prose blockquote p::before,
+.prose blockquote p::after {
+  content: none;
+}
+
+/* `{: .prompt-tip }` 등. Chirpy 의 프롬프트 블록을 대신한다.
+   색은 daisyUI 토큰이라 두 테마 모두 자동으로 맞는다. */
+.prose blockquote.prompt {
+  border-inline-start-width: 4px;
+  border-radius: 0 0.375rem 0.375rem 0;
+  padding: 0.75rem 1rem;
+  background-color: color-mix(in oklab, var(--prompt-color) 12%, transparent);
+  border-inline-start-color: var(--prompt-color);
+}
+.prose blockquote.prompt > :first-child {
+  margin-top: 0;
+}
+.prose blockquote.prompt > :last-child {
+  margin-bottom: 0;
+}
+
+.prompt-tip {
+  --prompt-color: var(--color-success);
+}
+.prompt-info {
+  --prompt-color: var(--color-info);
+}
+.prompt-warning {
+  --prompt-color: var(--color-warning);
+}
+.prompt-danger {
+  --prompt-color: var(--color-error);
+}
+
+/* `![x](y){: style="max-width: 48%" .left}` 의 class 들.
+   Chirpy 는 본문 이미지를 가운데 두고 `.left`/`.right`/`.normal` 로 두 장을
+   나란히 놓게 했다. 좁은 화면에서는 나란히 두면 못 읽으므로 띄운다. */
+.prose :where(img):not(.diagram-light, .diagram-dark, .left, .right, .normal) {
+  margin-inline: auto;
+}
+.prose img.normal {
+  display: inline-block;
+  vertical-align: top;
+  margin-block: 0.5rem;
+}
+.prose img.shadow {
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.18);
+  border-radius: 0.375rem;
+}
+
+@media (width >= 48rem) {
+  .prose img.left {
+    float: left;
+    margin: 0.5rem 1rem 0.5rem 0;
+  }
+  .prose img.right {
+    float: right;
+    margin: 0.5rem 0 0.5rem 1rem;
+  }
+}
+
+/* 떠 있는 이미지가 다음 섹션으로 흘러넘치지 않게 한다. */
+.prose :where(h1, h2, h3, h4, hr) {
+  clear: both;
+}
+
+/* ---- 다이어그램 ---- */
+
+/* 다이어그램을 올려 두는 판. 다크모드에서는 흰 판을 깔지 않는다 —
+   다크 변형 SVG 자체가 어두운 배경을 전제로 하기 때문이다. */
+.diagram-surface {
+  @apply bg-white;
+}
+[data-theme='dark'] .diagram-surface {
+  @apply bg-base-200;
+}
+
+/* 본문 다이어그램.
+
+   블리드(음수 마진)는 이미지가 아니라 **단락**에 건다. 인라인 요소인 <img>
+   에 직접 걸면 왼쪽으로만 끌려가고 중앙으로 되돌릴 방법이 없어서, 이미지가
+   넓어진 박스보다 좁을 때 한쪽으로 쏠린다. 단락을 넓히고 text-align 으로
+   가운데 두면 폭에 관계없이 중앙에 놓인다.
+
+   가로로 퍼진 아키텍처를 768px 칼럼에 맞추면 글자가 찌그러지므로 컨테이너
+   폭(최대 1280px)까지 넓히고, 세로로 긴 것은 높이를 제한한다. */
+.prose p:has(> img.diagram-light) {
+  --diagram-bleed: min(256px, max(0px, (100vw - 100% - 2rem) / 2));
+
+  margin-block: 1.75rem;
+  margin-inline: calc(-1 * var(--diagram-bleed));
+  width: calc(100% + 2 * var(--diagram-bleed));
+  text-align: center;
+}
+
+.prose :where(img.diagram-light, img.diagram-dark) {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(70vh, 520px);
+
+  /* Tailwind preflight 가 img 를 display:block 으로 두므로 부모의
+     text-align 으로는 가운데에 오지 않는다. 블록 자체를 가운데로 보낸다. */
+  margin-block: 0;
+  margin-inline: auto;
+  border-radius: 0.5rem;
+}
+
+/* ---- 테마 스왑 ----
+
+   display 는 **여기서만** 정한다. 앞선 사이징 규칙에서 display 를 건드리면
+   같은 명시도(:where 는 0 을 보탠다)에 더 뒤에 와서 숨김을 덮어 버리고,
+   라이트와 다크가 동시에 보인다.
+
+   SVG 안의 색은 <img> 로 불러온 이상 CSS 로 건드릴 수 없고, drawio 의
+   `--theme auto` 는 OS 의 prefers-color-scheme 를 따르므로 이 사이트의
+   data-theme 수동 토글과 어긋난다. 그래서 미리 구운 두 장을 바꿔 끼운다. */
+.diagram-dark {
+  display: none;
+}
+[data-theme='dark'] .diagram-light {
+  display: none;
+}
+[data-theme='dark'] .diagram-dark {
+  /* inline 으로 두면 라이트(preflight 의 block)와 디스플레이가 달라져
+     한쪽만 가운데 정렬된다. 양쪽을 block 으로 통일한다. */
+  display: block;
+}
+
+/* ---- Pagefind UI 를 daisyUI 테마에 맞춘다 ---- */
+:root {
+  --pagefind-ui-font: var(--font-sans);
+  --pagefind-ui-border-radius: 0.5rem;
+}
+#search .pagefind-ui__search-input {
+  @apply bg-base-100 text-base-content;
+}

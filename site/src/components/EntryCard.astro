@@ -1,0 +1,78 @@
+---
+import type { FeedItem } from '../lib/feed';
+import { formatDate, localePath, useTranslations, type Locale } from '../i18n/ui';
+
+interface Props {
+  item: FeedItem;
+  locale: Locale;
+}
+
+const { item, locale } = Astro.props;
+const t = useTranslations(locale);
+const isExternal = item.kind === 'external';
+---
+
+<article class="card card-border card-sm relative bg-base-100 transition-shadow hover:shadow-md">
+  <div class="card-body">
+    <div class="flex flex-wrap items-center gap-2 text-xs">
+      <time datetime={item.date.toISOString()} class="font-mono opacity-60">
+        {formatDate(item.date, locale)}
+      </time>
+
+      {
+        isExternal && (
+          <span class="badge badge-warning badge-sm">
+            {t('feed.external')} &middot; {item.source}
+          </span>
+        )
+      }
+
+      {
+        item.kind === 'diagram' && (
+          <span class="badge badge-info badge-sm">
+            {t('feed.diagram')}
+            {item.figureCount > 1 && ` · ${item.figureCount}${t('diagrams.count')}`}
+          </span>
+        )
+      }
+
+      {
+        item.kind === 'post' && item.fallbackFrom && (
+          <span class="badge badge-ghost badge-sm" title={t('post.untranslated')}>
+            {item.fallbackFrom.toUpperCase()}
+          </span>
+        )
+      }
+    </div>
+
+    <h3 class="card-title text-lg">
+      <a
+        href={item.href}
+        target={isExternal ? '_blank' : undefined}
+        rel={isExternal ? 'noopener noreferrer' : undefined}
+        class="link-hover after:absolute after:inset-0 after:content-['']"
+      >
+        {item.title}
+        {isExternal && <span aria-hidden="true" class="ml-0.5 opacity-50">&#8599;</span>}
+      </a>
+    </h3>
+
+    {item.description && <p class="line-clamp-2 text-sm opacity-70">{item.description}</p>}
+
+    {
+      item.tags.length > 0 && (
+        <div class="card-actions mt-1 flex-wrap">
+          {item.tags.slice(0, 4).map((tag) => (
+            // z-index: 카드 전체를 덮는 링크 위로 올려 태그를 개별 클릭 가능하게 한다.
+            <a
+              href={localePath(locale, `/tags/${encodeURIComponent(tag)}`)}
+              class="tag-chip relative z-1"
+            >
+              {tag}
+            </a>
+          ))}
+        </div>
+      )
+    }
+  </div>
+</article>

@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { localeStaticPaths } from '../../../lib/paths';
+import { getAllTags } from '../../../lib/feed';
+import { localePath, useTranslations, type Locale } from '../../../i18n/ui';
+
+export const getStaticPaths = localeStaticPaths;
+
+const { locale } = Astro.props as { locale: Locale };
+const t = useTranslations(locale);
+const tags = await getAllTags(locale);
+
+// 빈도에 따라 글자 크기를 달리해 밀도를 표현한다 (태그 클라우드).
+const max = Math.max(1, ...tags.map((x) => x.count));
+const sizeFor = (count: number) => {
+  const r = count / max;
+  if (r > 0.75) return 'text-xl';
+  if (r > 0.5) return 'text-lg';
+  if (r > 0.25) return 'text-base';
+  return 'text-sm';
+};
+---
+
+<BaseLayout locale={locale} path="/tags"
+  noIndex title={`${t('tags.title')} · cawcaw253`} description={t('tags.lead')}>
+  <section class="mb-8">
+    <h1 class="text-3xl font-bold tracking-tight">{t('tags.title')}</h1>
+    <p class="mt-2 opacity-70">{t('tags.lead')}</p>
+  </section>
+
+  {
+    tags.length === 0 ? (
+      <p class="opacity-60">{t('tags.empty')}</p>
+    ) : (
+      <ul class="flex flex-wrap items-baseline gap-x-4 gap-y-3">
+        {tags.map(({ tag, count }) => (
+          <li>
+            <a
+              href={localePath(locale, `/tags/${encodeURIComponent(tag)}`)}
+              class:list={['link link-hover font-mono', sizeFor(count)]}
+            >
+              {tag}
+              <span class="ml-0.5 align-super text-xs opacity-50">{count}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</BaseLayout>

@@ -1,14 +1,18 @@
-name: "Build and deploy"
+name: Build and deploy
+
 on:
+  # 어느 브랜치든 push 하면 build 가 돌아 빌드가 깨졌는지 바로 알 수 있다.
+  # 배포는 아래 deploy job 이 release 에서만 한다.
   push:
-    branches:
-      - release
     paths-ignore:
       - .gitignore
-      - README.md
       - LICENSE
-  
-  # Allows you to run this workflow manually from the Actions tab
+      - '**/*.md'
+      - .claude/**
+
+  pull_request:
+
+  # 배포만 다시 하고 싶을 때 쓴다. release 를 ref 로 지정해야 deploy 가 돈다.
   workflow_dispatch:
 
 permissions:
@@ -16,60 +20,98 @@ permissions:
   pages: write
   id-token: write
 
-# Allow one concurrent deployment
 concurrency:
-  group: "pages"
+  # 배포는 직렬이어야 하지만 브랜치별 빌드 검증은 서로 막을 이유가 없다.
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
+
+env:
+  DRAWIO_VERSION: 32.8.0
+  # tools/drawio/render.mjs 가 이 경로로 draw.io 를 찾는다.
+  DRAWIO_BIN: /usr/bin/drawio
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
         with:
-          fetch-depth: 0
-          # submodules: true
-          # If using the 'assets' git submodule from Chirpy Starter, uncomment above
-          # (See: https://github.com/cotes2020/chirpy-starter/tree/main/assets)
+          # Astro 7 은 node >= 22.23.4 를 하드 요구한다 (경고가 아니라 거부).
+          node-version-file: site/.nvmrc
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      # 다이어그램은 draw.io 데스크톱으로 빌드 때 SVG 로 굽는다. SVG 를
+      # 커밋하지 않기 때문에(아이콘을 data URI 로 박아 장당 ~200KB) 러너에
+      # draw.io 를 깐다. .deb 가 126MB 라 캐시해서 매번 내려받지 않는다.
+      - name: Cache draw.io package
+        id: drawio-cache
+        uses: actions/cache@v6
+        with:
+          path: /tmp/drawio.deb
+          key: drawio-deb-${{ env.DRAWIO_VERSION }}
+
+      - name: Download draw.io
+        if: steps.drawio-cache.outputs.cache-hit != 'true'
+        run: |
+          curl -fsSL --retry 3 -o /tmp/drawio.deb \
+            "https://github.com/jgraph/drawio-desktop/releases/download/v${DRAWIO_VERSION}/drawio-amd64-${DRAWIO_VERSION}.deb"
+
+      # --no-install-recommends 를 쓰지 않는다. Electron 은 런타임 라이브러리를
+      # 여럿 요구하고, 추천 패키지를 빼면 실행 시점에 .so 를 못 찾고 죽는다.
+      - name: Install draw.io
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y /tmp/drawio.deb xvfb
+          test -x "$DRAWIO_BIN"
+
+      - name: Install dependencies
+        run: npm ci
+
+      # draw.io 는 Electron 앱이라 헤드리스 러너에서는 가상 디스플레이가 필요하다.
+      - name: Build site
+        run: xvfb-run -a npm run build
+
+      # 렌더가 조용히 실패하면 매니페스트가 비고 글의 그림이 깨진 링크가 된다.
+      # 그 상태로 배포되지 않도록 여기서 막는다.
+      - name: Verify build output
+        run: |
+          test -s dist/index.html
+          test -s dist/feed.xml
+          test -s dist/sitemap-index.xml
+          test -f dist/CNAME
+          test -d dist/pagefind
+          svg=$(find dist/diagrams -name '*.svg' | wc -l)
+          echo "rendered diagram SVGs: $svg"
+          test "$svg" -gt 0
 
       - name: Setup Pages
-        id: pages
-        uses: actions/configure-pages@v1
-
-      - name: Setup Ruby
-        uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: 3 # reads from a '.ruby-version' or '.tools-version' file if 'ruby-version' is omitted
-          bundler-cache: true
-
-      - name: Update Configs
-        working-directory: .
-        run: sed -i 's/http:\/\/127.0.0.1:4000/https:\/\/blog.cawcaw253.com/' ./_config.yml
-
-      - name: Build site
-        run: bundle exec jekyll b -d "_site${{ steps.pages.outputs.base_path }}"
-        env:
-          JEKYLL_ENV: "production"
-
-      - name: Test site
-        run: |
-          bundle exec htmlproofer _site --disable-external --check-html --allow_hash_href
+        if: github.ref == 'refs/heads/release'
+        uses: actions/configure-pages@v6
 
       - name: Upload site artifact
-        uses: actions/upload-pages-artifact@v1
+        if: github.ref == 'refs/heads/release'
+        uses: actions/upload-pages-artifact@v5
         with:
-          path: "_site${{ steps.pages.outputs.base_path }}"
+          path: site/dist
 
   deploy:
-    name: "Deploy site"
+    name: Deploy site
+    needs: build
+    if: github.ref == 'refs/heads/release'
+    runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v1
+        uses: actions/deploy-pages@v5

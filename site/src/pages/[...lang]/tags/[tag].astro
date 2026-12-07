@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import EntryCard from '../../../components/EntryCard.astro';
+import { getAllTags, getItemsByTag } from '../../../lib/feed';
+import { DEFAULT_LOCALE, LOCALES, localePath, useTranslations, type Locale } from '../../../i18n/ui';
+
+export async function getStaticPaths() {
+  const paths = [];
+
+  for (const locale of LOCALES) {
+    const tags = await getAllTags(locale);
+    for (const { tag } of tags) {
+      paths.push({
+        params: { lang: locale === DEFAULT_LOCALE ? undefined : locale, tag },
+        props: { locale, tag },
+      });
+    }
+  }
+
+  return paths;
+}
+
+const { locale, tag } = Astro.props as { locale: Locale; tag: string };
+const t = useTranslations(locale);
+const items = await getItemsByTag(locale, tag);
+---
+
+<BaseLayout
+  locale={locale}
+  path={`/tags/${encodeURIComponent(tag)}`}
+  noIndex
+  title={`${tag} · ${t('tags.title')} · cawcaw253`}
+>
+  <section class="mb-8">
+    <nav class="mb-4 text-sm">
+      <a href={localePath(locale, '/tags')} class="link link-hover opacity-60">
+        &#8592; {t('tags.all')}
+      </a>
+    </nav>
+
+    <h1 class="flex flex-wrap items-baseline gap-2 text-3xl font-bold tracking-tight">
+      <span class="font-mono">#{tag}</span>
+      <span class="text-base font-normal opacity-50">
+        {items.length}{t('tags.itemCount')}
+      </span>
+    </h1>
+  </section>
+
+  <div class="grid gap-4 sm:grid-cols-2">
+    {items.map((item) => <EntryCard item={item} locale={locale} />)}
+  </div>
+</BaseLayout>

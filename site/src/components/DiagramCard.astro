@@ -1,0 +1,57 @@
+---
+import type { RenderedFigure } from '../lib/feed';
+import DiagramImage from './DiagramImage.astro';
+import { formatDate, useTranslations, type Locale } from '../i18n/ui';
+
+interface Props {
+  title: string;
+  date: Date;
+  href: string;
+  cover?: RenderedFigure;
+  figureCount: number;
+  locale: Locale;
+}
+
+const { title, date, href, cover, figureCount, locale } = Astro.props;
+const t = useTranslations(locale);
+---
+
+{/* 라이트박스 대신 상세 페이지로 이동한다. 카드는 썸네일 역할만 한다. */}
+<article class="group">
+  <a href={href} class="block">
+    <div
+      class="diagram-surface flex h-40 items-center justify-center overflow-hidden rounded-xl border border-base-300 p-3 transition-shadow group-hover:shadow-md"
+    >
+      {
+        cover && (
+          <DiagramImage
+            src={cover.src}
+            darkSrc={cover.darkSrc}
+            alt={title}
+            width={cover.width}
+            height={cover.height}
+            class="max-h-full w-auto max-w-full object-contain transition-transform duration-200 group-hover:scale-[1.03]"
+          />
+        )
+      }
+    </div>
+
+    {/* 요구사항대로 타이틀과 시간만 표시한다. */}
+    <div class="mt-2.5 px-1">
+      <h3 class="truncate text-sm font-semibold group-hover:underline" title={title}>{title}</h3>
+      <div class="flex items-center gap-2">
+        <time datetime={date.toISOString()} class="font-mono text-xs opacity-60">
+          {formatDate(date, locale)}
+        </time>
+        {
+          figureCount > 1 && (
+            <span class="badge badge-ghost badge-xs font-mono">
+              {figureCount}
+              {t('diagrams.count')}
+            </span>
+          )
+        }
+      </div>
+    </div>
+  </a>
+</article>
