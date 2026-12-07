@@ -9,7 +9,6 @@ tags:
   - kubernetes
   - network
   - deep-dive
-  - service
 ---
 
 # 개요

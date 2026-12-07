@@ -52,7 +52,7 @@
   url: https://repost.aws/ko/articles/ARKFRZYcP8Tb6LUc8fNtUFeg
   date: 2025-04-17
   source: AWS re:Post
-  tags: [kubernetes, eks, node, infrastructure]
+  tags: [kubernetes, eks, infrastructure]
   locales: [ko]
 
 - id: repost-codedeploy-bluegreen-asg-validation
@@ -64,7 +64,7 @@
   url: https://repost.aws/ko/articles/ARTJpb8IoKRMaaGB1Rkl_UrQ
   date: 2026-07-08
   source: AWS re:Post
-  tags: [aws, codedeploy, devops, autoscaling]
+  tags: [aws, codedeploy, devops]
   locales: [ko]
 
 - id: aws-tech-blog-devops-agent-k8s-operator

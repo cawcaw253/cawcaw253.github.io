@@ -4,11 +4,9 @@ description: 'DevOps에서 주로 사용되는 자동화툴인 Terraform과 Ansi
 date: 2022-09-11 21:38:00 +0900
 categories:
   - DevOps
-  - Infrastructure as code
   - IaC
 tags:
   - devops
-  - infrastructure as code
   - iac
 ---
 

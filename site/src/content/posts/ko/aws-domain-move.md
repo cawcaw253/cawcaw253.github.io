@@ -7,8 +7,8 @@ categories:
   - Infrastructure
 tags:
   - aws
-  - infrastructure
   - dns
+  - infrastructure
 ---
 
 # 다운타임 없이 프로덕션 환경 마이그레이션

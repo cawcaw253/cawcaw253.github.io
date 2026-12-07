@@ -4,10 +4,9 @@ description: '컨테이너란 무엇인가에 대해서 기존 VM과의 차이�
 date: 2022-12-15 20:13:00 +0900
 categories:
   - Container
-  - Docker
 tags:
   - container
-  - docker
+  - basic
 ---
 
 # 컨테이너? VM? 무엇이 다른걸까?

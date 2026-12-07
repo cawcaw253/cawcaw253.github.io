@@ -4,15 +4,9 @@ description: 'Kubernetes의 Node Health Check에 사용되는 Lease에 대해 De
 date: 2024-04-05 20:49:00 +0900
 categories:
   - Kubernetes
-  - Node
-  - Lease
-  - Heartbeat
 tags:
   - kubernetes
   - deep-dive
-  - node
-  - heartbeat
-  - lease
 ---
 
 # 개요

@@ -112,6 +112,30 @@ SVG 를 글에서 이미지로 참조한다 (`/diagrams/posts/<name>.<locale>.sv
 페이지는 `BaseLayout` 의 `noIndex` prop 으로 제외한다 — 전 페이지에 반복되는
 네비게이션이 결과를 오염시키는 것을 막기 위함이다.
 
+## 태그·카테고리 어휘
+
+**새 값을 즉흥적으로 만들지 말 것.** 태그는 `/tags/<값>/` 페이지를 만들므로
+같은 뜻의 값이 둘 있으면 페이지도 둘로 갈린다. 한 번 그렇게 번졌다 —
+`iac` 와 `infrastructure as code`, `csi` 와 `csi-driver`, 카테고리는 `Git` 과
+`git` 이 대소문자만 다른 별개 값이었다. 글 13편에 태그 23개가 있었고 그중
+11개는 한 편에만 달려 사실상 막다른 페이지였다.
+
+태그는 **소문자 kebab-case**, 공백 금지(URL 에 `%20` 이 들어간다).
+카테고리는 **대문자로 시작**하고 글당 최대 2개.
+
+```
+태그   aws container csi-driver deep-dive basic devops dns git iac
+       infrastructure kubernetes network storage
+       (외부 글 전용) eks agent ai codedeploy
+카테고리 AWS Container DevOps Git IaC Infrastructure Kubernetes Network Storage
+```
+
+`basic` / `deep-dive` 는 난이도 축이라 둘 중 하나만 붙인다 (`advanced` 는
+`deep-dive` 로 합쳤다). 주제 하나를 가리키는 단발 라벨(`lease`, `heartbeat`,
+`volume`, `service`, `coredns`, `node`, `docker`)은 쓰지 않는다 — 글 제목이
+이미 그 역할을 한다. 목록에 없는 값이 정말 필요하면 **최소 두 편에 달 수
+있을 때** 추가한다.
+
 ## 레포 주의사항
 
 이 레포는 GitHub Pages 공개 레포다. 루트 `/temp` 는 .gitignore 에 넣어

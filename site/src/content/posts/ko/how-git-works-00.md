@@ -2,10 +2,10 @@
 title: 'git은 어떻게 동작할까? | git 톺아보기'
 date: 2023-03-17 18:43:00 +0900
 categories:
-  - git
+  - Git
 tags:
   - git
-  - advanced
+  - deep-dive
 draft: true
 ---
 

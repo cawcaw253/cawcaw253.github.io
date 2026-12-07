@@ -6,6 +6,7 @@ categories:
   - Git
 tags:
   - git
+  - basic
 ---
 
 # Git 브랜치 전략이란? (git workflow)
