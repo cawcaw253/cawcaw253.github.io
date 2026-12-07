@@ -8,16 +8,74 @@ export const getStaticPaths = localeStaticPaths;
 const { locale } = Astro.props as { locale: Locale };
 const t = useTranslations(locale);
 
-const body: Record<Locale, string> = {
-  ko: 'AWS 에서 일하는 DevOps 엔지니어입니다. 쿠버네티스와 네트워킹을 주로 다룹니다.',
-  en: 'DevOps engineer at AWS. Mostly Kubernetes and networking.',
-  ja: 'AWS の DevOps エンジニアです。主に Kubernetes とネットワーキングを扱っています。',
+/**
+ * 소개 본문. 문단 배열이라 로케일마다 길이가 달라도 된다.
+ *
+ * 자격증과 발행 식별번호는 일부러 넣지 않았다. 블로그 소개는 이력서가
+ * 아니고, 만료일이 있는 항목은 관리하지 않으면 금방 틀린 정보가 된다.
+ */
+const body: Record<Locale, string[]> = {
+  ko: [
+    'Amazon Web Services 에서 Cloud Support Engineer 로 일합니다. Amazon EKS 와 컨테이너 워크로드, 그리고 Amazon Q Developer · Kiro · AWS DevOps Agent 같은 생성형 AI 개발자 도구의 기술 지원을 담당하며 두 영역 모두 SME 로 활동하고 있습니다.',
+    '마주친 문제를 해결하는 데서 끝내지 않고, 다른 사람에게 도움이 되는 형태로 정리해 남기는 일을 중요하게 생각합니다. AWS 공식 블로그와 re:Post 에 글을 쓰고, EKS 인시던트 대응을 자동화하는 Kubernetes Operator 를 오픈소스로 공개했으며, AWS 행사와 커뮤니티에서 세션과 핸즈온 워크샵을 진행합니다.',
+    '요즘은 EKS 를 멀티모델 · 에이전트 워크로드의 공통 런타임으로 운영하는 주제(AI on EKS, AgentOps)에 집중하고 있습니다.',
+    '그 전에는 한화비전과 Kuberix 에서 DevOps 엔지니어로, 도쿄에서 개발자로 일했습니다.',
+  ],
+  en: [
+    'I work at Amazon Web Services as a Cloud Support Engineer, supporting Amazon EKS and container workloads alongside generative AI developer tools — Amazon Q Developer, Kiro, and AWS DevOps Agent. I am a subject matter expert in both areas.',
+    'I try not to stop at the fix. I write for the AWS blogs and re:Post, I open-sourced a Kubernetes Operator that automates EKS incident response, and I run sessions and hands-on workshops at AWS events and in the community.',
+    'Lately my focus has been running EKS as a common runtime for multi-model and agent workloads — AI on EKS and AgentOps.',
+    'Before AWS I was a DevOps engineer at Hanwha Vision and Kuberix, and a developer in Tokyo.',
+  ],
+  ja: [
+    'Amazon Web Services で Cloud Support Engineer として、Amazon EKS とコンテナワークロード、および Amazon Q Developer・Kiro・AWS DevOps Agent といった生成 AI 開発者ツールの技術支援を担当しています。どちらの領域でも SME を務めています。',
+    '直面した問題を解決して終わりにせず、他の人の役に立つ形にまとめて残すことを大切にしています。AWS 公式ブログと re:Post に記事を書き、EKS のインシデント対応を自動化する Kubernetes Operator をオープンソースで公開し、AWS のイベントやコミュニティでセッションとハンズオンワークショップを行っています。',
+    '最近は EKS をマルチモデル・エージェントワークロードの共通ランタイムとして運用するテーマ（AI on EKS、AgentOps）に注力しています。',
+    'AWS の前は Hanwha Vision と Kuberix で DevOps エンジニア、東京で開発者として働いていました。',
+  ],
 };
+
+const links = [
+  { label: 'GitHub', href: 'https://github.com/cawcaw253' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/hoseong-lee-abb222253/' },
+];
 ---
 
-<BaseLayout locale={locale} path="/about" title={`${t('nav.about')} · cawcaw253`}>
-  <article class="prose max-w-none">
+<BaseLayout
+  locale={locale}
+  path="/about"
+  title={`${t('nav.about')} · cawcaw253`}
+  description={body[locale][0]}
+>
+  {/* 글 상세와 같은 폭. prose 기본값(65ch)보다 넓어서 한국어 문단이 자연스럽다. */}
+  <article class="prose prose-base mx-auto max-w-3xl">
     <h1>{t('nav.about')}</h1>
-    <p>{body[locale]}</p>
+    {body[locale].map((p) => <p>{p}</p>)}
+
+    <ul>
+      {
+        links.map((l) => (
+          <li>
+            <a href={l.href} rel="me noopener noreferrer" target="_blank">
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    {/*
+      라이선스 고지. 글 푸터마다 반복하지 않고 여기 한 번만 둔다 —
+      법적으로 요구되는 표시가 아니고(CC BY 의 의무는 재사용자에게 생긴다)
+      레포의 LICENSE 가 조건을 이미 정한다. 여기 두는 이유는 글만 읽는
+      사람에게는 LICENSE 파일이 보이지 않아서, 표시가 없으면 재사용을
+      보수적으로 포기하게 되기 때문이다.
+    */}
+    <p class="text-sm opacity-60">
+      {t('about.license')}{' '}
+      <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener noreferrer" target="_blank">
+        {t('about.licenseName')}
+      </a>
+    </p>
   </article>
 </BaseLayout>

@@ -57,6 +57,8 @@ export const ui = {
     'search.devNotice': '검색 색인은 프로덕션 빌드에서 생성됩니다. 로컬에서 확인하려면 npm run build 후 npm run preview 를 실행하세요.',
     'lang.label': '언어',
     'lang.unavailable': '이 언어로는 아직 제공되지 않습니다',
+    'about.license': '이 블로그의 글과 그림은 출처를 밝히면 자유롭게 쓸 수 있습니다.',
+    'about.licenseName': 'CC BY 4.0',
   },
   en: {
     'nav.posts': 'Posts',
@@ -88,6 +90,8 @@ export const ui = {
     'search.devNotice': 'The search index is built during a production build. Run npm run build then npm run preview to try it locally.',
     'lang.label': 'Language',
     'lang.unavailable': 'Not available in this language yet',
+    'about.license': 'The writing and figures here are free to reuse with credit.',
+    'about.licenseName': 'CC BY 4.0',
   },
   ja: {
     'nav.posts': '記事',
@@ -119,6 +123,8 @@ export const ui = {
     'search.devNotice': '検索インデックスは本番ビルドで生成されます。ローカルで試すには npm run build のあと npm run preview を実行してください。',
     'lang.label': '言語',
     'lang.unavailable': 'この言語ではまだ利用できません',
+    'about.license': 'このブログの文章と図は、出典を示せば自由に利用できます。',
+    'about.licenseName': 'CC BY 4.0',
   },
 } as const satisfies Record<Locale, Record<string, string>>;
 
