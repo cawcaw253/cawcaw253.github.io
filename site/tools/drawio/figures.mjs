@@ -4,7 +4,7 @@
  * 라벨은 `${key}` 자리표시자로 두고 render.mjs 가 labels.json 에서
  * 로케일별로 치환한다. 구조 정의는 장당 하나뿐이다.
  */
-import { ICON, connect, group, icon, mxfile } from './build.mjs';
+import { ICON, connect, group, icon, mxfile, tile } from './build.mjs';
 
 const L = (k) => `\${${k}}`;
 
@@ -91,8 +91,64 @@ function corednsQuery() {
   return mxfile('coredns-query', cells, { width: 1010, height: 330 });
 }
 
+/**
+ * 글 하나의 DNS 질의와 하나의 연결이 어떻게 처리되는지. 맵을 채우는 경로(①)와
+ * 그 맵을 읽는 경로(②)가 분리되어 있다는 것이 논지다.
+ *
+ * 배치는 같은 주제로 발행한 AWS Guide 아티클의 ASCII 원도를 그대로 옮긴
+ * 것이다 — Pod 상자와 Node 상자를 좌우에 두고, Node 안에서
+ * dnsproxy -> CoreDNS -> eBPF map 이 수직으로 내려가고, 트래픽 경로는 그
+ * 아래에 따로 둔다. `[1]`~`[4]` 마커도 원도와 같은 자리에 붙여 글 본문의
+ * 번호 설명과 1:1 로 맞춘다. 원도에 없는 Route 53 Resolver 는 박스로 그리지
+ * 않고(캐시 미스일 때만 가므로) 본문 설명으로 남긴다.
+ *
+ * 좌표 메모:
+ *  - Node 안의 수직 체인은 전부 중심 x=440 이다. 10px 만 어긋나도 직교
+ *    라우터가 꺾임을 넣는다. 아이콘(72)과 타일(120)의 폭이 달라 rel x 를
+ *    따로 계산해 둔 값이다.
+ *  - appq 와 npa 는 중심 y=98, appt 와 probe 는 중심 y=408 로 맞춰 Pod ->
+ *    Node 를 건너는 두 선이 수평 직선이 된다.
+ *  - map 은 label 을 비우고 글자를 타일 안(short)에 넣었다. tile() 은 label
+ *    을 타일 **아래** 중앙에 두는데, 그 자리가 map -> probe 수직 통로
+ *    (x=440)라서 글자와 선이 겹친다. 통로는 직선으로 둬야 하므로 비킬 수
+ *    있는 쪽이 글자다. `[3]` 과 수명 설명은 들어오는 엣지 라벨로 옮겼다.
+ */
+function npaFqdnTtl() {
+  const BOX = { stroke: '#326CE5', fill: '#F3F7FE', fontColor: '#2451A8' };
+
+  const cells = [
+    group({ id: 'pod', label: L('podBox'), x: 20, y: 20, w: 240, h: 570, ...BOX }),
+    icon({ id: 'appq', label: L('appPod'), resIcon: ICON.k8sPod, x: 60, y: 42, parent: 'pod' }),
+    icon({ id: 'appt', label: L('appPod'), resIcon: ICON.k8sPod, x: 60, y: 427, parent: 'pod' }),
+
+    group({ id: 'node', label: L('nodeBox'), x: 320, y: 20, w: 500, h: 570, ...BOX }),
+    tile({ id: 'npa', label: L('npaProxy'), short: 'NPA', fill: '#7D3AC1', x: 60, y: 50, w: 120, parent: 'node' }),
+    icon({ id: 'cdns', label: L('corednsAuto'), resIcon: ICON.k8sPod, x: 84, y: 150, parent: 'node' }),
+    tile({ id: 'map', label: '', short: 'eBPF map', fill: '#D39E00', x: 60, y: 300, w: 120, parent: 'node' }),
+    tile({ id: 'probe', label: L('ebpfProbe'), short: 'eBPF', fill: '#D39E00', x: 55, y: 435, w: 130, parent: 'node' }),
+    tile({ id: 'ok', label: L('reachDest'), short: 'ACCEPT', fill: '#28A745', x: 320, y: 390, w: 96, parent: 'node' }),
+    tile({ id: 'no', label: L('synDropped'), short: 'DENY', fill: '#C82333', x: 320, y: 480, w: 96, parent: 'node' }),
+
+    connect({ id: 'q1', from: 'appq', to: 'npa', label: L('dnsQueryStep') }),
+    connect({ id: 'q2', from: 'npa', to: 'cdns' }),
+    connect({ id: 'q3', from: 'cdns', to: 'map', label: L('writeResolvedIp') }),
+    // appq 의 오른쪽 변을 q1(나가는 선)과 함께 쓴다. distribute() 는 나가는
+    // 쪽과 들어오는 쪽을 따로 묶으므로 둘 다 "그 변의 유일한 엣지" 가 되어
+    // 정중앙에 붙고 **한 선으로 겹쳐 그려진다**. q1 은 npa 와 중심 y 가 같아야
+    // 수평 직선이 되니 0.5 를 유지하고, 비키는 쪽은 이 응답선이다.
+    connect({ id: 'q4', from: 'map', to: 'appq', label: L('dnsResponse'), dashed: true, entry: [1, 0.85] }),
+
+    connect({ id: 'f1', from: 'appt', to: 'probe', label: L('trafficStep') }),
+    connect({ id: 'f2', from: 'probe', to: 'ok', label: L('entryAlive') }),
+    connect({ id: 'f3', from: 'probe', to: 'no', label: L('entryExpired') }),
+    connect({ id: 'f4', from: 'map', to: 'probe', label: L('mapLookup'), dashed: true }),
+  ];
+  return mxfile('npa-fqdn-ttl', cells, { width: 850, height: 610 });
+}
+
 /** 글 본문용. 전부 로케일별로 굽는다. */
 export const POST_FIGURES = [
   ['kube-proxy-flow', kubeProxyFlow],
   ['coredns-query', corednsQuery],
+  ['npa-fqdn-ttl', npaFqdnTtl],
 ];

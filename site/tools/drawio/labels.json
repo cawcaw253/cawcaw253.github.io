@@ -13,7 +13,21 @@
     "coredns": "CoreDNS Pod",
     "upstream": "업스트림 DNS",
     "nsQuery": "nameserver 질의",
-    "externalDomain": "외부 도메인"
+    "externalDomain": "외부 도메인",
+    "podBox": "Pod",
+    "nodeBox": "Node (EKS Auto Mode)",
+    "npaProxy": "[1] NPA dnsproxy",
+    "corednsAuto": "[2] CoreDNS (노드 systemd · cache 30)",
+    "ebpfProbe": "[4] eBPF probe (Pod veth)",
+    "dnsQueryStep": "(1) DNS 질의",
+    "writeResolvedIp": "[3] resolved IP 기록 · 수명 = 응답 TTL",
+    "dnsResponse": "DNS 응답",
+    "trafficStep": "(2) TCP SYN (dst=203.0.113.10)",
+    "entryAlive": "맵에 있음",
+    "entryExpired": "맵에 없음",
+    "mapLookup": "조회",
+    "reachDest": "목적지 도달",
+    "synDropped": "SYN 폐기"
   },
   "en": {
     "client": "Client",
@@ -29,7 +43,21 @@
     "coredns": "CoreDNS Pod",
     "upstream": "Upstream DNS",
     "nsQuery": "nameserver query",
-    "externalDomain": "external domain"
+    "externalDomain": "external domain",
+    "podBox": "Pod",
+    "nodeBox": "Node (EKS Auto Mode)",
+    "npaProxy": "[1] NPA dnsproxy",
+    "corednsAuto": "[2] CoreDNS (systemd · cache 30)",
+    "ebpfProbe": "[4] eBPF probe (Pod veth)",
+    "dnsQueryStep": "(1) DNS query",
+    "writeResolvedIp": "[3] write resolved IP · lifetime = response TTL",
+    "dnsResponse": "DNS response",
+    "trafficStep": "(2) TCP SYN (dst=203.0.113.10)",
+    "entryAlive": "in map",
+    "entryExpired": "not in map",
+    "mapLookup": "lookup",
+    "reachDest": "reaches destination",
+    "synDropped": "SYN dropped"
   },
   "ja": {
     "client": "クライアント",
@@ -45,6 +73,20 @@
     "coredns": "CoreDNS Pod",
     "upstream": "アップストリーム DNS",
     "nsQuery": "nameserver 問い合わせ",
-    "externalDomain": "外部ドメイン"
+    "externalDomain": "外部ドメイン",
+    "podBox": "Pod",
+    "nodeBox": "Node (EKS Auto Mode)",
+    "npaProxy": "[1] NPA dnsproxy",
+    "corednsAuto": "[2] CoreDNS (ノード systemd · cache 30)",
+    "ebpfProbe": "[4] eBPF probe (Pod veth)",
+    "dnsQueryStep": "(1) DNS 問い合わせ",
+    "writeResolvedIp": "[3] resolved IP 書き込み · 寿命 = 応答 TTL",
+    "dnsResponse": "DNS 応答",
+    "trafficStep": "(2) TCP SYN (dst=203.0.113.10)",
+    "entryAlive": "マップにあり",
+    "entryExpired": "マップになし",
+    "mapLookup": "参照",
+    "reachDest": "宛先に到達",
+    "synDropped": "SYN 破棄"
   }
 }
