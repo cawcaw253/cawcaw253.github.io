@@ -12,21 +12,25 @@ const t = useTranslations(locale);
 /** 소개. 문단 배열이라 로케일마다 길이가 달라도 된다. */
 const lead: Record<Locale, string[]> = {
   ko: [
-    'Amazon Web Services 에서 Cloud Support Engineer(Deployment)로 Amazon EKS 와 컨테이너 워크로드, 그리고 Amazon Q Developer · Kiro · AWS DevOps Agent 같은 생성형 AI 개발자 도구의 기술 지원을 담당하고 있습니다. 두 영역 모두 SME(Subject Matter Expert) 로 활동하고 있습니다.',
+    '안녕하세요, 이호성입니다. Amazon Web Services 에서 Cloud Support Engineer(Deployment)로 Amazon EKS 와 컨테이너 워크로드, 그리고 Amazon Q Developer · Kiro · AWS DevOps Agent 같은 생성형 AI 개발자 도구의 기술 지원을 담당하고 있습니다. 두 영역 모두 SME(Subject Matter Expert)로 활동하고 있습니다.',
     '현장에서 마주친 문제를 해결하는 데서 끝내지 않고, 다른 사람에게 도움이 되거나 인사이트를 줄 수 있는 형태로 정리해 남기는 일을 중요하게 생각합니다. AWS 공식 블로그와 re:Post 에 글을 쓰고, EKS 인시던트 대응을 자동화하는 Kubernetes Operator 를 오픈소스로 공개했으며, AWS 주최 행사와 커뮤니티에서 세션과 핸즈온 워크샵에 참여하고 있습니다.',
-    '최근에는 EKS 를 멀티모델 · 에이전트 워크로드의 공통 런타임으로 운영하는 주제(AI on EKS, AgentOps)에 집중하고 있습니다.',
+    '최근에는 EKS 와 Kubernetes 를 AI · 에이전트 플랫폼으로 확장하는 주제에 관심을 두고 있습니다.',
   ],
   en: [
-    'I work at Amazon Web Services as a Cloud Support Engineer (Deployment), supporting Amazon EKS and container workloads alongside generative AI developer tools — Amazon Q Developer, Kiro and AWS DevOps Agent. I am a subject matter expert in both areas.',
-    'I try not to stop at the fix. What matters to me is writing the problem up in a form that helps someone else or gives them something to work from. I write for the AWS blogs and re:Post, I open-sourced a Kubernetes Operator that automates EKS incident response, and I run sessions and hands-on workshops at AWS events and in the community.',
-    'Lately my focus has been running EKS as a common runtime for multi-model and agent workloads — AI on EKS and AgentOps.',
+    'Hello — I am HoSeong Lee. I work at Amazon Web Services as a Cloud Support Engineer (Deployment), supporting Amazon EKS and container workloads alongside generative AI developer tools: Amazon Q Developer, Kiro and AWS DevOps Agent. I am a subject matter expert in both areas.',
+    'I try not to stop at the fix. What matters to me is writing the problem up in a form that helps someone else or gives them something to work from. I write for the AWS blogs and re:Post, I open-sourced a Kubernetes Operator that automates EKS incident response, and I take part in sessions and hands-on workshops at AWS events and in the community.',
+    'Lately I have been interested in extending EKS and Kubernetes into a platform for AI and agent workloads.',
   ],
   ja: [
-    'Amazon Web Services で Cloud Support Engineer (Deployment) として、Amazon EKS とコンテナワークロード、および Amazon Q Developer・Kiro・AWS DevOps Agent といった生成 AI 開発者ツールの技術支援を担当しています。どちらの領域でも SME (Subject Matter Expert) を務めています。',
-    '現場で直面した問題を解決して終わりにせず、他の人の役に立つ、あるいはインサイトを与えられる形にまとめて残すことを大切にしています。AWS 公式ブログと re:Post に記事を書き、EKS のインシデント対応を自動化する Kubernetes Operator をオープンソースで公開し、AWS 主催イベントやコミュニティでセッションとハンズオンワークショップを行っています。',
-    '最近は EKS をマルチモデル・エージェントワークロードの共通ランタイムとして運用するテーマ（AI on EKS、AgentOps）に注力しています。',
+    'はじめまして、HoSeong Lee です。Amazon Web Services で Cloud Support Engineer (Deployment) として、Amazon EKS とコンテナワークロード、および Amazon Q Developer・Kiro・AWS DevOps Agent といった生成 AI 開発者ツールの技術支援を担当しています。どちらの領域でも SME (Subject Matter Expert) を務めています。',
+    '現場で直面した問題を解決して終わりにせず、他の人の役に立つ、あるいはインサイトを与えられる形にまとめて残すことを大切にしています。AWS 公式ブログと re:Post に記事を書き、EKS のインシデント対応を自動化する Kubernetes Operator をオープンソースで公開し、AWS 主催イベントやコミュニティでセッションとハンズオンワークショップに参加しています。',
+    '最近は EKS と Kubernetes を AI・エージェントプラットフォームへ広げるテーマに関心を持っています。',
   ],
 };
+
+/** 소개 문단 뒤에 붙는 LinkedIn 안내. 링크가 문장 가운데에 들어간다. */
+const LINKEDIN = 'https://www.linkedin.com/in/hoseong-lee-abb222253/';
+
 
 /** 소개 문단 옆 사진. 두 장을 나란히 둔다. */
 const intro = [
@@ -96,13 +100,18 @@ const period = (j: Job) => `${j.from} – ${j.to ?? t('about.present')}`;
     <article class="prose prose-base max-w-none">
       <h1>{t('nav.about')}</h1>
       {lead[locale].map((p) => <p>{p}</p>)}
+      <p>
+        {t('about.linkedinLead')}
+        <a href={LINKEDIN} rel="me noopener noreferrer" target="_blank">LinkedIn</a>
+        {t('about.linkedinTail')}
+      </p>
     </article>
 
     {/*
       경력 타임라인과 같은 교차 배치. 자식이 absolute 라 부모에 높이를 줘야
       한다 — 안 주면 칸이 0 으로 접힌다.
     */}
-    <div class="relative mx-auto h-80 w-full max-w-sm">
+    <div class="relative mx-auto h-104 w-full max-w-sm">
       {
         intro.map((img, n) => (
           <img
@@ -112,8 +121,9 @@ const period = (j: Job) => `${j.from} – ${j.to ?? t('about.present')}`;
             fetchpriority="high"
             decoding="async"
             class:list={[
-              'border-base-300 absolute h-48 w-64 rounded-xl border object-cover shadow-lg',
-              n === 0 ? 'top-0 left-0 -rotate-6' : 'right-0 bottom-0 rotate-3',
+              'border-base-300 absolute h-72 w-52 rounded-xl border object-cover shadow-lg',
+              /* 나중에 그려지는 쪽이 위로 온다. 첫 장을 앞에 두려면 z-10 이 필요하다. */
+              n === 0 ? 'top-0 left-0 z-10 -rotate-6' : 'right-0 bottom-0 rotate-3',
             ]}
           />
         ))
