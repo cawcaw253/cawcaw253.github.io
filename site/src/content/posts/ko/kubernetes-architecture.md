@@ -5,7 +5,6 @@ date: 2022-10-20 21:24:00 +0900
 categories:
   - Kubernetes
 tags:
-  - devops
   - kubernetes
   - basic
 ---

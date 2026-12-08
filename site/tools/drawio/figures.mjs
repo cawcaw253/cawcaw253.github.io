@@ -77,8 +77,12 @@ function corednsQuery() {
       fill: '#F3F7FE',
       fontColor: '#2451A8',
     }),
-    icon({ id: 'c1', label: 'replica 1', resIcon: ICON.k8sDns, x: 100, y: 45, parent: 'cd' }),
-    icon({ id: 'c2', label: 'replica 2', resIcon: ICON.k8sDns, x: 100, y: 150, parent: 'cd' }),
+    // CoreDNS 전용 아이콘(k8s-dns)이 아니라 일반 Pod 아이콘을 쓴다. 이 둘은
+    // CoreDNS Deployment 의 Pod 이고, 그림의 다른 Pod 과 같은 모양이어야
+    // "같은 종류의 것" 임이 드러난다. 왼쪽의 kube-dns 는 Service 이므로
+    // Service 아이콘을 그대로 둔다.
+    icon({ id: 'c1', label: 'replica 1', resIcon: ICON.k8sPod, x: 100, y: 45, parent: 'cd' }),
+    icon({ id: 'c2', label: 'replica 2', resIcon: ICON.k8sPod, x: 100, y: 150, parent: 'cd' }),
 
     // up 은 c1 과 중심 y 를 맞춰 외부 도메인 선을 직선으로 만든다.
     icon({ id: 'up', label: L('upstream'), resIcon: ICON.igw, x: 880, y: 75 }),
@@ -90,6 +94,15 @@ function corednsQuery() {
   ];
   return mxfile('coredns-query', cells, { width: 1010, height: 330 });
 }
+
+/**
+ * 소개 페이지 등 글이 아닌 곳에서 쓰는 그림.
+ * `public/diagrams/site/<name>.<locale>[.dark].svg` 로 나간다.
+ *
+ * 지금은 비어 있다. Kuberix 이력에 대체 그림으로 넣었던 K8s 다이어그램을
+ * 지웠다 — 사진으로 바뀌어 쓰이지 않는다.
+ */
+export const SITE_FIGURES = [];
 
 /** 글 본문용. 전부 로케일별로 굽는다. */
 export const POST_FIGURES = [

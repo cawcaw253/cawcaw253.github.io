@@ -4,9 +4,11 @@ description: 'Kubernetes CoreDNS에 대한 기본 및 Deep Dive 한 내용을 �
 date: 2024-05-05 17:32:00 +0900
 categories:
   - Kubernetes
+  - Network
 tags:
   - kubernetes
-  - coredns
+  - dns
+  - deep-dive
 ---
 
 # 개요

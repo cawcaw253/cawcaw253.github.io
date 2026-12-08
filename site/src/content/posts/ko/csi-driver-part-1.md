@@ -5,14 +5,11 @@ date: 2024-03-22 17:55:00 +0900
 categories:
   - Kubernetes
   - Storage
-  - Volume
 tags:
   - kubernetes
-  - deep-dive
   - storage
-  - volume
-  - csi
   - csi-driver
+  - deep-dive
 ---
 
 # 개요
