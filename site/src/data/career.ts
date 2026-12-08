@@ -50,9 +50,9 @@ export const CAREER: Job[] = [
       {
         src: '/images/about/aws-office.jpg',
         alt: {
-          ko: 'AWS 로고가 걸린 사무실 벽 앞에 선 모습',
-          en: 'Standing in the office in front of the AWS logo wall',
-          ja: 'AWS ロゴのあるオフィスの壁の前',
+          ko: '사무실 벽에 걸린 AWS 로고',
+          en: 'The AWS logo on the office wall',
+          ja: 'オフィスの壁の AWS ロゴ',
         },
       },
       {
