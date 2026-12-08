@@ -77,8 +77,12 @@ function corednsQuery() {
       fill: '#F3F7FE',
       fontColor: '#2451A8',
     }),
-    icon({ id: 'c1', label: 'replica 1', resIcon: ICON.k8sDns, x: 100, y: 45, parent: 'cd' }),
-    icon({ id: 'c2', label: 'replica 2', resIcon: ICON.k8sDns, x: 100, y: 150, parent: 'cd' }),
+    // CoreDNS 전용 아이콘(k8s-dns)이 아니라 일반 Pod 아이콘을 쓴다. 이 둘은
+    // CoreDNS Deployment 의 Pod 이고, 그림의 다른 Pod 과 같은 모양이어야
+    // "같은 종류의 것" 임이 드러난다. 왼쪽의 kube-dns 는 Service 이므로
+    // Service 아이콘을 그대로 둔다.
+    icon({ id: 'c1', label: 'replica 1', resIcon: ICON.k8sPod, x: 100, y: 45, parent: 'cd' }),
+    icon({ id: 'c2', label: 'replica 2', resIcon: ICON.k8sPod, x: 100, y: 150, parent: 'cd' }),
 
     // up 은 c1 과 중심 y 를 맞춰 외부 도메인 선을 직선으로 만든다.
     icon({ id: 'up', label: L('upstream'), resIcon: ICON.igw, x: 880, y: 75 }),
