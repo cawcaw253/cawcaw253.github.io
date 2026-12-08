@@ -90,15 +90,23 @@ const period = (j: Job) => `${j.from} – ${j.to ?? t('about.present')}`;
 
 <BaseLayout locale={locale} path="/about" title={`${t('nav.about')} · cawcaw253`} description={lead[locale][0]}>
   {/*
+    제목은 그리드 **밖**이다. 안에 두면 그리드 첫 행이 h1 부터 시작해서
+    사진 칸도 제목 높이에서 출발한다 — 사진이 제목보다 위로 올라가 보인다.
+    밖으로 빼면 좌우 분할이 본문 첫 문단 높이에서 일어난다.
+  */}
+  <article class="prose prose-base max-w-none [&>h1]:mb-0">
+    <h1>{t('nav.about')}</h1>
+  </article>
+
+  {/*
     소개 문단과 사진을 좌우로. lg 미만에서는 한 열로 쌓이고, 그때 사진이
     먼저 오면 글보다 사진을 먼저 읽게 되므로 순서를 뒤집지 않는다.
 
     `items-start` 가 없으면 사진 열이 문단 높이만큼 늘어나 두 장 사이가
     벌어진다.
   */}
-  <div class="grid items-start gap-8 lg:grid-cols-[1fr_24rem]">
-    <article class="prose prose-base max-w-none">
-      <h1>{t('nav.about')}</h1>
+  <div class="mt-6 grid items-start gap-8 lg:grid-cols-[1fr_24rem]">
+    <article class="prose prose-base max-w-none [&>p:first-child]:mt-0">
       {lead[locale].map((p) => <p>{p}</p>)}
       <p>
         {t('about.linkedinLead')}
@@ -137,8 +145,7 @@ const period = (j: Job) => `${j.from} – ${j.to ?? t('about.present')}`;
     줄마다 끊긴다. main 이 이미 max-w-5xl 이므로 거기까지 쓴다.
   */}
   <section class="mt-12">
-    {/* 제목만 본문 폭에 맞춰 h1 과 왼쪽 끝을 맞춘다. 타임라인은 더 넓게 쓴다. */}
-    <h2 class="mx-auto max-w-3xl text-2xl font-bold">{t('about.career')}</h2>
+    <h2 class="text-2xl font-bold">{t('about.career')}</h2>
 
     {/*
       박스를 좌우로 번갈아 둔다. 그래서 `timeline-snap-icon` 과 점의 수동
@@ -254,7 +261,7 @@ const period = (j: Job) => `${j.from} – ${j.to ?? t('about.present')}`;
     </ul>
   </section>
 
-  <section class="mx-auto mt-16 max-w-3xl">
+  <section class="mt-16 max-w-3xl">
     <h2 class="text-2xl font-bold">{t('about.links')}</h2>
     <div class="mt-6 grid gap-4 sm:grid-cols-2">
       {
@@ -289,7 +296,7 @@ const period = (j: Job) => `${j.from} – ${j.to ?? t('about.present')}`;
     </div>
   </section>
 
-  <article class="prose prose-base mx-auto mt-12 max-w-3xl">
+  <article class="prose prose-base mt-12 max-w-3xl">
 
     {/*
       라이선스 고지. 글 푸터마다 반복하지 않고 여기 한 번만 둔다 —
