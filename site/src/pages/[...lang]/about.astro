@@ -94,9 +94,16 @@ const period = (j: Job) => `${j.from} – ${j.to ?? t('about.present')}`;
     사진 칸도 제목 높이에서 출발한다 — 사진이 제목보다 위로 올라가 보인다.
     밖으로 빼면 좌우 분할이 본문 첫 문단 높이에서 일어난다.
   */}
+  {/*
+    h1 은 페이지 제목이고, 그 아래 세 블록(하는 일 · 경력 · 링크)은 모두 h2
+    형제다. 전에는 자기소개에 제목이 없어서 `경력` 이 `소개` 의 하위 절처럼
+    읽혔다.
+  */}
   <article class="prose prose-base max-w-none [&>h1]:mb-0">
     <h1>{t('nav.about')}</h1>
   </article>
+
+  <h2 class="mt-10 text-2xl font-bold">{t('about.intro')}</h2>
 
   {/*
     소개 문단과 사진을 좌우로. lg 미만에서는 한 열로 쌓이고, 그때 사진이
@@ -206,7 +213,7 @@ const period = (j: Job) => `${j.from} – ${j.to ?? t('about.present')}`;
                       칸을 꽉 채우면 두 장짜리 항목보다 혼자 커 보여서 줄이
                       들쭉날쭉해진다.
                     */}
-                    <div class:list={['relative h-56 w-full max-w-72', j.images.length === 1 && 'flex items-center']}>
+                    <div class:list={['relative h-72 w-full max-w-72', j.images.length === 1 && 'flex items-center']}>
                       {j.images.map((img, n) => (
                         <img
                           src={img.src.replace('{locale}', locale)}
@@ -214,7 +221,7 @@ const period = (j: Job) => `${j.from} – ${j.to ?? t('about.present')}`;
                           loading="lazy"
                           decoding="async"
                           class:list={[
-                            'border-base-300 h-32 w-48 rounded-xl border bg-base-100',
+                            'border-base-300 h-56 w-42 rounded-xl border bg-base-100',
                             /* 사진은 꽉 채워 자르고, 다이어그램은 자르면
                                내용이 날아가므로 안에 맞춘다. */
                             img.src.endsWith('.svg') ? 'object-contain p-1' : 'object-cover',
